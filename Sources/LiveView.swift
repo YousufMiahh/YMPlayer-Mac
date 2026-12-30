@@ -31,11 +31,11 @@ struct LiveView: View {
                 GuideView(channels: channels, title: title)
             } else {
                 channelList
-                    .frame(minWidth: 320)
+                    .frame(minWidth: 260)
                 PreviewPane(preview: store.preview, channel: selectedItem) {
                     if let c = selectedItem { play(c) }
                 }
-                .frame(width: 410)
+                .frame(minWidth: 300, idealWidth: 410, maxWidth: 410)
                 .glass(20)
                 .padding(.trailing, 16).padding(.vertical, 14)
             }
