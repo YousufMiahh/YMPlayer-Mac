@@ -75,6 +75,7 @@ struct SettingsView: View {
     @AppStorage("liveFormat") private var liveFormat = "ts"
     @AppStorage("previewMode") private var previewMode = 2
     @AppStorage("homePreviews") private var homePreviews = true
+    @AppStorage("homePreviewSound") private var homePreviewSound = false
     @AppStorage("appearance") private var appearance = 0
     @AppStorage("homeRowsVersion") private var homeRowsVersion = 0
     @AppStorage("subSize") private var subSize = 1
@@ -135,8 +136,15 @@ struct SettingsView: View {
                         homeRowsVersion += 1
                     }))
                 }
-                Toggle("Film & series previews", isOn: $homePreviews)
-                Text("Rest the pointer on a film or series on Home and it plays a muted preview; something you're part way through plays behind its page.")
+                Picker("Film & series previews", selection: Binding(get: { homePreviews ? (homePreviewSound ? 2 : 1) : 0 }, set: { (m: Int) in
+                    homePreviews = m != 0
+                    homePreviewSound = m == 2
+                })) {
+                    Text("Off").tag(0)
+                    Text("On (muted)").tag(1)
+                    Text("On with sound").tag(2)
+                }
+                Text("Rest the pointer on a film or series on Home and it plays a preview; something you're part way through plays behind its page.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if !store.data.recBlocked.isEmpty {

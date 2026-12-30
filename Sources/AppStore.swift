@@ -673,15 +673,17 @@ final class AppStore: ObservableObject {
 
     // MARK: previews (Netflix-style)
 
-    /// Settings → Film & Series Previews: the page behind Resume and Home's cards play (muted).
+    /// Settings → Film & Series Previews: the page behind Resume and Home's cards play.
     var homePreviews: Bool { UserDefaults.standard.object(forKey: "homePreviews") as? Bool ?? true }
-    /// What the muted preview is playing for (a film / series page, or a Home card), if anything.
+    /// Film & series previews play with sound (muted unless chosen in Settings).
+    var homePreviewSound: Bool { UserDefaults.standard.bool(forKey: "homePreviewSound") }
+    /// What the preview is playing for (a film / series page, or a Home card), if anything.
     @Published var pagePreviewOwner: String?
 
-    /// Plays `it` muted from `at` seconds, on the preview player, for `owner`.
+    /// Plays `it` from `at` seconds, on the preview player, for `owner`.
     func startPagePreview(_ it: Item, at: Double, owner: String) {
         guard homePreviews, session == nil, let url = api?.playURL(it, liveFormat: liveFormat) else { return }
-        preview.muted = true
+        preview.muted = !homePreviewSound
         preview.play(url: url, start: at, live: false)
         pagePreviewOwner = owner
     }
