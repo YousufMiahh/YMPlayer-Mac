@@ -20,8 +20,7 @@ struct LiveView: View {
     var body: some View {
         HStack(spacing: 0) {
             CategoryColumn(kind: .live, selection: $category)
-                .frame(width: 250)
-            Divider()
+                .frame(width: 262)
             if store.items[.live] == nil {
                 if let e = store.loadError[.live] {
                     EmptyState(icon: "wifi.exclamationmark", title: "Couldn't load channels", message: e)
@@ -32,12 +31,13 @@ struct LiveView: View {
                 GuideView(channels: channels, title: title)
             } else {
                 channelList
-                    .frame(minWidth: 320)
-                Divider()
+                    .frame(minWidth: 260)
                 PreviewPane(preview: store.preview, channel: selectedItem) {
                     if let c = selectedItem { play(c) }
                 }
-                .frame(width: 430)
+                .frame(minWidth: 300, idealWidth: 410, maxWidth: 410)
+                .glass(20)
+                .padding(.trailing, 16).padding(.vertical, 14)
             }
         }
         .navigationTitle("Live TV")
@@ -136,7 +136,7 @@ struct LiveView: View {
             return
         }
         searchTask = Task {
-            try? await Task.sleep(nanoseconds: 200_000_000)
+            try? await Task.sleep(nanoseconds: 100_000_000)
             if Task.isCancelled { return }
             let idx = await store.searchIndex(.live)
             let hits = await Task.detached { Match.rank(idx, q, max: 300) }.value
@@ -158,8 +158,7 @@ struct ChannelRow: View {
                 .frame(width: 36, alignment: .trailing)
             ZStack {
                 RoundedRectangle(cornerRadius: 6).fill(Theme.card)
-                Text(initials(channel.name)).font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)
-                RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit).padding(4)
+                RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit, of: channel, letters: initials(channel.name)).padding(4)
             }
             .frame(width: 60, height: 34)
             VStack(alignment: .leading, spacing: 3) {
@@ -226,7 +225,7 @@ struct PreviewPane: View {
                     HStack(alignment: .center, spacing: 12) {
                         ZStack {
                             RoundedRectangle(cornerRadius: 8).fill(Theme.card)
-                            RemoteImage(url: ch.iconURL, maxPixel: 200, mode: .fit).padding(6)
+                            RemoteImage(url: ch.iconURL, maxPixel: 200, mode: .fit, of: ch).padding(6)
                         }
                         .frame(width: 76, height: 44)
                         VStack(alignment: .leading, spacing: 2) {
@@ -238,11 +237,12 @@ struct PreviewPane: View {
                         Button(action: watch) {
                             Label("Watch Full Screen", systemImage: "play.fill").padding(.horizontal, 6)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.primary)
                         .controlSize(.large)
                         Button { store.toggleFavourite(ch) } label: {
                             Image(systemName: store.isFavourite(ch) ? "heart.fill" : "heart")
                         }
+                        .buttonStyle(.glassy)
                         .controlSize(.large)
                         .help(store.isFavourite(ch) ? "Remove from Favourites" : "Add to Favourites")
                     }
@@ -377,8 +377,7 @@ struct GuideRow: View {
         HStack(spacing: 4) {
             HStack(spacing: 8) {
                 ZStack {
-                    Text(initials(channel.name)).font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)
-                    RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit)
+                    RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit, of: channel, letters: initials(channel.name))
                 }
                 .frame(width: 50, height: 30)
                 Text(channel.name).font(.system(size: 12, weight: .medium)).lineLimit(2)
@@ -467,7 +466,7 @@ struct ProgrammeDetail: View {
                     .frame(maxHeight: 220)
             }
             Button(action: watch) { Label("Watch \(channel.name)", systemImage: "play.fill") }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.primary)
         }
         .padding(18)
         .frame(width: 380)

@@ -35,7 +35,9 @@ enum Tmdb {
     static func clean(_ raw: String) -> (name: String, year: String?, full: String) {
         var n = raw.trimmingCharacters(in: .whitespaces)
         n = n.replacingOccurrences(of: "^[^|]{1,8}\\|\\s*", with: "", options: .regularExpression)
-        n = n.replacingOccurrences(of: "^(?:[A-Z]{2}|(?i:ENG|AMZ|DSNP|ATVP|VOD|MULTI|4K|UHD|FHD|HD))\\s*[:\\-]\\s+", with: "", options: .regularExpression)
+        let tagged = n // "4K-OSN+ - ", "D+ - ", "TOP - "
+        n = n.replacingOccurrences(of: "^(?:(?:4K|8K|UHD|FHD|HD|SD)[- ][A-Z0-9+&]{1,8}|[A-Z0-9]{1,8}\\+|TOP|OSN|AMZN|VIP)\\s+-\\s+", with: "", options: .regularExpression)
+        if n == tagged { n = n.replacingOccurrences(of: "^(?:[A-Z]{2}|(?i:ENG|AMZ|DSNP|ATVP|VOD|MULTI|4K|UHD|FHD|HD))\\s*[:\\-]\\s+", with: "", options: .regularExpression) }
         var year: String?
         if let r = n.range(of: "[(\\[]((19|20)\\d{2})[)\\]]", options: .regularExpression) {
             year = String(n[r]).trimmingCharacters(in: CharacterSet(charactersIn: "()[]"))
@@ -75,6 +77,12 @@ enum Tmdb {
         if results.isEmpty, c.year != nil {
             results = ((try? await get("/search/\(kind.rawValue)?query=\(q)"))?["results"] as? [[String: Any]]) ?? []
         }
+        let bare = c.name.replacingOccurrences(of: "^[A-Z0-9+&]{2,8}\\s+-\\s+", with: "", options: .regularExpression) // a provider's tag we don't know: "XYZ - Name"
+        if results.isEmpty, bare != c.name, !bare.isEmpty {
+            let bq = bare.addingPercentEncoding(withAllowedCharacters: queryAllowed) ?? bare
+            let by = c.year.map { (kind == .tv ? "&first_air_date_year=" : "&year=") + $0 } ?? ""
+            results = ((try? await get("/search/\(kind.rawValue)?query=\(bq)\(by)"))?["results"] as? [[String: Any]]) ?? []
+        }
         let id = results.first.flatMap { str($0["id"]) }
         await MainActor.run { idCache[ck] = id ?? "" }
         return id
@@ -88,6 +96,45 @@ enum Tmdb {
     static func art(_ kind: Kind, id: String) async -> (logo: URL?, backdrop: URL?) {
         guard let d = await details(kind, id: id) else { return (nil, nil) }
         return (d.logo, d.backdrop)
+    }
+
+    @MainActor private static var posters: [String: String] = [:]
+
+    /// The title's poster, for when the provider's own won't load. Remembered between launches.
+    static func poster(_ kind: Kind, id: String) async -> URL? {
+        let ck = "tmdbPoster.\(kind.rawValue).\(id)"
+        var p = await MainActor.run { posters[ck] ?? UserDefaults.standard.string(forKey: ck) }
+        if p == nil {
+            guard let o = try? await get("/\(kind.rawValue)/\(id)") else { return nil }
+            p = (o["poster_path"] as? String) ?? (o["backdrop_path"] as? String) ?? ""
+            let keep = p
+            await MainActor.run { posters[ck] = keep; UserDefaults.standard.set(keep, forKey: ck) }
+        }
+        guard let path = p, !path.isEmpty else { return nil }
+        return URL(string: "https://image.tmdb.org/t/p/w500" + path)
+    }
+
+    /// The details for a card, from TMDB, or from the provider when TMDB doesn't know the title (or
+    /// has no summary for it). Always something: at the least "Film · 2022".
+    static func about(_ it: Item, api: XtreamAPI?) async -> Details {
+        let film = it.kind == .movie, kind: Kind = film ? .movie : .tv
+        let name = it.kind == .episode ? (it.seriesName ?? it.name) : it.name
+        var d: Details?
+        if let id = await findId(kind, name: name, known: it.tmdb) { d = await details(kind, id: id) }
+        if d == nil, it.tmdb != nil, let id = await findId(kind, name: name, known: nil) { d = await details(kind, id: id) } // the provider's id was wrong
+        if let d = d, !d.overview.isEmpty { return d }
+        var o = d ?? Details()
+        if o.year.isEmpty { o.year = clean(name).year ?? "" }
+        var plot: String?, date: String?, genre: String?
+        if film {
+            if let v = try? await api?.vodInfo(it) { plot = v.plot; date = v.releaseDate; genre = v.genre }
+        } else if let s = it.kind == .episode ? it.seriesId.map({ Item(kind: .series, streamId: $0, name: name) }) : it, let v = try? await api?.seriesInfo(s) {
+            plot = v.plot; date = v.releaseDate; genre = v.genre
+        }
+        if o.overview.isEmpty { o.overview = plot ?? "" }
+        if o.year.isEmpty, let y = date?.prefix(4), y.count == 4, Int(y) != nil { o.year = String(y) }
+        if o.genres.isEmpty, let g = genre?.components(separatedBy: CharacterSet(charactersIn: ",/|")).first?.trimmingCharacters(in: .whitespaces), !g.isEmpty { o.genres = [g] }
+        return o
     }
 
     /// What Home shows under a card you're on, Netflix-style.

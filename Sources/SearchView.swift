@@ -7,6 +7,8 @@ struct SearchView: View {
     @State private var results: [Kind: [Item]] = [:]
     @State private var searching = false
     @State private var task: Task<Void, Never>?
+    /// What each section's last search matched, so the next letter only looks through that.
+    @State private var last: [Kind: (version: Int, query: String, matched: [Indexed])] = [:]
     @FocusState private var focused: Bool
 
     private let kinds: [Kind] = [.live, .movie, .series]
@@ -26,17 +28,12 @@ struct SearchView: View {
                 }
             }
             .padding(14)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .glass(18)
 
-            Picker("Show", selection: $filter) {
-                Text("All").tag(Kind?.none)
-                Text("Live TV").tag(Kind?.some(.live))
-                Text("Movies").tag(Kind?.some(.movie))
-                Text("Series").tag(Kind?.some(.series))
+            HStack(spacing: 8) {
+                GlassChip(title: "All", on: filter == nil) { filter = nil }
+                ForEach(kinds, id: \.self) { k in GlassChip(title: k.title, on: filter == k) { filter = k } }
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .frame(width: 400)
 
             resultsView
         }
@@ -117,16 +114,21 @@ struct SearchView: View {
         let limit = filter == nil ? 200 : 400
         searching = true
         task = Task {
-            try? await Task.sleep(nanoseconds: 250_000_000)
+            try? await Task.sleep(nanoseconds: 90_000_000)
             if Task.isCancelled { return }
             var out: [Kind: [Item]] = [:]
             for k in wanted {
                 await store.ensureLoaded(k)
                 await store.waitLoaded(k)
-                let idx = await store.searchIndex(k)
-                let hits = await Task.detached { Match.rank(idx, q, max: limit) }.value
-                if Task.isCancelled { return }
-                out[k] = hits
+                let v = store.filterVersion
+                var from = await store.searchIndex(k)
+                if let l = last[k], l.version == v, Match.narrows(l.query, q) { from = l.matched }
+                let list = from
+                let work = Task.detached(priority: .userInitiated) { Match.search(list, q, max: limit) }
+                let found = await withTaskCancellationHandler { await work.value } onCancel: { work.cancel() }
+                guard !Task.isCancelled, let r = found else { return }
+                last[k] = (v, q, r.matched)
+                out[k] = r.hits
             }
             results = out // all at once, so "All" doesn't flick to a grid while the rest are still searching
             searching = false

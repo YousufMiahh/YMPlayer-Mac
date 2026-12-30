@@ -189,6 +189,7 @@ final class XtreamAPI {
             it.seriesName = si.name ?? s.name
             it.cover = si.cover ?? s.icon
             it.tmdb = si.tmdb
+            it.added = Int64(str(e["added"]) ?? "") ?? 0
             si.seasons[it.season ?? 0, default: []].append(it)
         }
         for k in Array(si.seasons.keys) { si.seasons[k]?.sort { ($0.episode ?? 0) < ($1.episode ?? 0) } }

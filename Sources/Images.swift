@@ -26,15 +26,21 @@ actor ImageLoader {
     static let shared = ImageLoader()
     private var failed: [URL: Date] = [:]
     private var tasks: [URL: Task<NSImage?, Never>] = [:]
+    /// A picture server that keeps failing isn't waited for: one picture tries it every so often.
+    private var hosts: [String: (fails: Int, tried: Date)] = [:]
 
     func image(_ url: URL, maxPixel: Int) async -> NSImage? {
         if let i = ImageMemory.cache.object(forKey: url as NSURL) { return i }
         if let f = failed[url], Date().timeIntervalSince(f) < 45 { return nil }
         if let t = tasks[url] { return await t.value }
+        let host = url.host ?? ""
+        if let h = hosts[host], h.fails >= 4, Date().timeIntervalSince(h.tried) < 20 { return nil }
+        if hosts[host] != nil { hosts[host]?.tried = Date() }
         let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
         tasks[url] = t
         let img = await t.value
         tasks[url] = nil
+        if img != nil { hosts[host] = nil } else { hosts[host] = ((hosts[host]?.fails ?? 0) + 1, Date()) }
         if let img = img { ImageMemory.cache.setObject(img, forKey: url as NSURL) } else { failed[url] = Date() }
         return img
     }
@@ -77,6 +83,11 @@ struct RemoteImage: View {
     let url: URL?
     var maxPixel: Int = 400
     var mode: ContentMode = .fill
+    /// The channel, film or series, so a picture can be found when the provider's won't load.
+    var of: Item? = nil
+    /// Letters shown until (or unless) there's a picture: never behind one, as logos are see-through.
+    var letters: String? = nil
+    var lettersSize: CGFloat = 11
     @State private var image: NSImage?
 
     var body: some View {
@@ -87,12 +98,15 @@ struct RemoteImage: View {
                     .interpolation(.high)
                     .aspectRatio(contentMode: mode)
                     .transition(.opacity)
+            } else if let l = letters {
+                Text(l).font(.system(size: lettersSize, weight: .bold)).foregroundStyle(.tertiary)
             }
         }
         .animation(.easeOut(duration: 0.3), value: image != nil)
         .task(id: url) {
             guard let url = url else {
                 image = nil
+                await other()
                 return
             }
             if let c = ImageMemory.cache.object(forKey: url as NSURL) {
@@ -103,7 +117,14 @@ struct RemoteImage: View {
             }
             image = nil
             let loaded = await ImageLoader.shared.image(url, maxPixel: maxPixel)
-            if !Task.isCancelled { image = loaded }
+            if Task.isCancelled { return }
+            if loaded == nil { await other() } else { image = loaded }
         }
+    }
+
+    private func other() async {
+        guard let it = of, let u = await Backup.url(it), !Task.isCancelled else { return }
+        let got = await ImageLoader.shared.image(u, maxPixel: maxPixel)
+        if !Task.isCancelled, let g = got { image = g }
     }
 }

@@ -123,7 +123,7 @@ struct RootView: View {
                         Text(t)
                             .font(.system(size: 13, weight: .semibold))
                             .padding(.horizontal, 16).padding(.vertical, 10)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .glass(20, .sheet)
                             .padding(.bottom, 24)
                             .transition(.opacity)
                     }
@@ -198,7 +198,7 @@ struct WhatsNewSheet: View {
             HStack {
                 Spacer()
                 Button("Got It") { dismiss() }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.primary)
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
             }

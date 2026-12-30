@@ -1,8 +1,7 @@
-- Film & series previews can now play with sound: Settings → Film & series previews → On with sound.
-- Sync with your other devices: favourites, Continue Watching, watched, your queue, recently watched channels, favourite, hidden and renamed categories, picture shape, subtitle style and languages and your Home rows now follow you between your Mac, Fire TV, phone and Samsung TV when they use the same login, usually within seconds. It's encrypted on the Mac, so the sync server can't see your login or what you watch. Settings → Sync to turn it off or sync now.
-- Film and series pages show the title's logo, like Netflix. On a series, scroll the episodes and the top shrinks into a bar with a small logo.
-- Recent Channels: take a channel off the list one at a time (right-click it, on Home or in Live TV → Recently Watched). It comes off your other devices too.
-- Home: point at a film or series and it widens straight away, showing its picture and logo, and starts a preview almost at once.
-- A new launch intro: "YOUSUF MIAH" folds away into its Y and M, which land in the logo.
-- Home, like Netflix: bigger posters, and under the one you're on: series or film, genre, year, seasons or running time, the UK age rating and a summary.
-- Continue Watching: stop an episode in its last 3 minutes (the credits) and it counts as watched, with the next episode waiting in Continue Watching, even across seasons.
+- A new look throughout: glass panels and buttons over the colours of the page you're on.
+- New Episode: a red badge on your series when one arrives, on Home, in Series, in Search and on the episode itself. If you were caught up, it goes into Continue Watching ready to play.
+- Search is much quicker: results come up as you type.
+- Settings: its sections are down the left.
+- Player: everything is on one glass panel along the bottom, with the title at the top left, and the next-episode card shows its picture and the countdown.
+- Missing pictures: when your provider's don't load, posters come from TMDB and channel logos from an open logo collection.
+- Home: every film and series says what it's about, even when your provider puts tags in front of the name.

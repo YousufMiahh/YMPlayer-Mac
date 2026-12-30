@@ -25,7 +25,7 @@ private struct Backdrop: View {
                 PagePreviewLayer(preview: store.preview)
             }
         }
-        .overlay(LinearGradient(colors: [Theme.bg.opacity(0.35), Theme.bg.opacity(0.85), Theme.bg.opacity(0.97)],
+        .overlay(LinearGradient(colors: [Theme.bg.opacity(0.25), Theme.bg.opacity(0.72), Theme.bg.opacity(0.94)],
                                 startPoint: .top, endPoint: .bottom))
         .clipped()
     }
@@ -52,6 +52,9 @@ struct AudioSubtitlesMenu: View {
         } label: {
             Label("Audio & Subtitles", systemImage: "captions.bubble")
         }
+        .menuStyle(.button)
+        .buttonStyle(.glassy)
+        .menuIndicator(.hidden)
         .fixedSize()
     }
 }
@@ -64,7 +67,7 @@ private struct CloseButton: View {
             Image(systemName: "xmark")
                 .font(.system(size: 13, weight: .bold))
                 .padding(9)
-                .background(.black.opacity(0.5), in: Circle())
+                .glass(16, .sheet)
         }
         .buttonStyle(.plain)
         .keyboardShortcut(.cancelAction)
@@ -120,11 +123,11 @@ struct MovieDetail: View {
                             Button { go(nil) } label: {
                                 Label("Resume", systemImage: "play.fill").padding(.horizontal, 10)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.primary)
                             Button { go(0) } label: { Label("Play From Beginning", systemImage: "arrow.counterclockwise") }
                         } else {
                             Button { go(0) } label: { Label("Play", systemImage: "play.fill").padding(.horizontal, 14) }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(.primary)
                             AudioSubtitlesMenu()
                         }
                         Button { store.toggleFavourite(item) } label: {
@@ -134,6 +137,7 @@ struct MovieDetail: View {
                             Button { trailer = id } label: { Label("Trailer", systemImage: "film") }
                         }
                     }
+                    .buttonStyle(.glassy)
                     .controlSize(.large)
                     HStack(spacing: 10) {
                         Button { store.toggleQueue(item) } label: {
@@ -144,6 +148,7 @@ struct MovieDetail: View {
                         }
                         DownloadButton(dl: store.downloads, item: item)
                     }
+                    .buttonStyle(.glassy)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -246,21 +251,23 @@ struct SeriesDetail: View {
                                 Button { play(t.ep) } label: {
                                     Label((t.resume ? "Resume " : "Play ") + heroName(t.ep, resume: t.resume), systemImage: "play.fill").padding(.horizontal, 6)
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(.primary)
                                 if t.resume {
                                     Button { play(t.ep, from: 0) } label: { Label("Play From Beginning", systemImage: "arrow.counterclockwise") }
                                 }
                                 Button { showEpisodes(t.ep) } label: { Label("Episodes & More", systemImage: "list.bullet") }
                                 if !t.resume { AudioSubtitlesMenu() }
                             }
-                            Button { store.toggleFavourite(item) } label: {
-                                Label(store.isFavourite(item) ? "Favourite" : "Add to Favourites", systemImage: store.isFavourite(item) ? "heart.fill" : "heart")
+                            Button { store.toggleFavourite(item) } label: { // the picture alone: the row has to fit
+                                Image(systemName: store.isFavourite(item) ? "heart.fill" : "heart")
                             }
+                            .help(store.isFavourite(item) ? "Remove from Favourites" : "Add to Favourites")
+                            .accessibilityLabel(store.isFavourite(item) ? "Remove from Favourites" : "Add to Favourites")
                             if let id = TrailerSheet.youtubeId(info?.trailer) {
                                 Button { trailer = id } label: { Label("Trailer", systemImage: "film") }
                             }
                         }
-                        .controlSize(.large)
+                        .buttonStyle(.glassy)
                         .padding(.top, 4)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -322,7 +329,7 @@ struct SeriesDetail: View {
                             .frame(height: 0)
                             ForEach(eps) { ep in
                                 EpisodeRow(episode: ep, progress: store.data.progress[ep.id], watched: store.isWatched(ep),
-                                           downloaded: store.downloads.entry(ep)?.state == .done) { play(ep) }
+                                           downloaded: store.downloads.entry(ep)?.state == .done, fresh: store.isNewEpisode(ep)) { play(ep) }
                                     .contextMenu {
                                         Button("Play") { play(ep) }
                                         Button(store.isWatched(ep) ? "Mark as Unwatched" : "Mark as Watched") { store.setWatched(ep, !store.isWatched(ep)) }
@@ -368,7 +375,7 @@ struct SeriesDetail: View {
             }
         }
         .frame(width: 940, height: 680)
-        .background(Theme.bg)
+        .background(AmbientBackground(page: .series))
         .sheet(item: Binding(get: { trailer.map { TrailerID(id: $0) } }, set: { trailer = $0?.id })) { t in
             TrailerSheet(videoId: t.id, title: item.name)
         }
@@ -441,6 +448,7 @@ struct EpisodeRow: View {
     let progress: WatchProgress?
     var watched = false
     var downloaded = false
+    var fresh = false
     let action: () -> Void
     @State private var hover = false
 
@@ -449,7 +457,7 @@ struct EpisodeRow: View {
             ZStack {
                 Theme.card
                 Image(systemName: "play.rectangle").font(.title2).foregroundStyle(.tertiary)
-                RemoteImage(url: episode.iconURL, maxPixel: 400)
+                RemoteImage(url: episode.iconURL, maxPixel: 400, of: episode)
             }
             .frame(width: 176, height: 99)
             .overlay(alignment: .bottom) {
@@ -463,6 +471,7 @@ struct EpisodeRow: View {
                 Text((episode.episode.map { "\($0).  " } ?? "") + episode.name)
                     .font(.system(size: 14, weight: .semibold))
                     .lineLimit(2)
+                if fresh { NewBadge(size: 10) }
                 let sub = [episode.duration, watched ? "✓ Watched" : nil, downloaded ? "Downloaded" : nil].compactMap { $0 }
                 if !sub.isEmpty { Text(sub.joined(separator: "  ·  ")).font(.caption).foregroundStyle(.secondary) }
                 if let p = episode.plot { Text(p).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(3) }
@@ -474,7 +483,7 @@ struct EpisodeRow: View {
                 .padding(.top, 30)
         }
         .padding(10)
-        .background(hover ? Theme.cardHi : Theme.card, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .glass(16, hover ? .tile : .pane)
         .contentShape(Rectangle())
         .onHover { hover = $0 }
         .onTapGesture(perform: action)

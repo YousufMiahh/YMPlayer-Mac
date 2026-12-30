@@ -58,7 +58,7 @@ struct HomeView: View {
                         ForEach(cont, id: \.item.id) { p in
                             PosterCard(item: p.item, width: 190,
                                        title: p.item.kind == .episode ? (p.item.seriesName ?? p.item.name) : p.item.name,
-                                       subtitle: (p.item.episodeLabel.map { $0 + "  ·  " } ?? "") + (p.position > 0 ? Fmt.clock(p.duration - p.position) + " left" : "Next episode"),
+                                       subtitle: (p.item.episodeLabel.map { $0 + "  ·  " } ?? "") + (p.position > 0 ? Fmt.clock(p.duration - p.position) + " left" : store.isNewEpisode(p.item) ? "New episode" : "Next episode"),
                                        progress: p.fraction,
                                        action: { resume(p) },
                                        extraMenu: { AnyView(Button("Remove from Continue Watching") { store.removeFromContinue(p) }) })
@@ -141,6 +141,10 @@ struct HomeView: View {
             .padding(.vertical, 24)
         }
         .navigationTitle("Home")
+        .task { // the badges, every few hours
+            try? await Task.sleep(nanoseconds: 6_000_000_000)
+            if !Task.isCancelled { await store.checkNewEpisodes() }
+        }
     }
 
     private var header: some View {
@@ -171,7 +175,7 @@ struct HomeView: View {
         }
     }
 
-        private func resume(_ p: WatchProgress) {
+    private func resume(_ p: WatchProgress) {
         if p.item.kind == .episode {
             // Open the series so the rest of the episodes are there for "next episode"
             if let sid = p.item.seriesId, let s = store.items[.series]?.first(where: { $0.streamId == sid }) {
