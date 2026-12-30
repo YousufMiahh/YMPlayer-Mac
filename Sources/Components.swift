@@ -37,8 +37,7 @@ extension Color {
     }
 }
 
-/// The apps' ambient background: a soft glow of each section's colour at the top, fading into the
-/// dark, and cross-fading as you move between sections (as on the TV and phone).
+/// The apps' ambient background: pools of each section's colour, cross-fading as you move between sections (as on the TV and phone).
 struct AmbientBackground: View {
     let page: Page
     @Environment(\.colorScheme) private var scheme
@@ -51,7 +50,7 @@ struct AmbientBackground: View {
         case .series: return 0x1F4E8C
         case .search: return 0x4A2A80
         case .downloads: return 0x1F5C7A
-        case .settings: return 0x3A3F52
+        case .settings: return 0x30358A
         }
     }
 
@@ -63,17 +62,34 @@ struct AmbientBackground: View {
         if s < 0.12 { h = 228 / 360; s = 0.30 }
         if dark {
             s = min(0.85, max(0.35, max(s * 1.25, 0.35)))
-            return NSColor(hue: h, saturation: s, brightness: 0.46, alpha: 1)
+            return NSColor(hue: h, saturation: s, brightness: h > 35 / 360 && h < 95 / 360 ? 0.42 : 0.56, alpha: 1) // yellows look far brighter than blues
         }
         s = min(0.32, max(0.10, s * 0.55))
         return NSColor(hue: h, saturation: s, brightness: 0.97, alpha: 1)
     }
 
-    static func gradient(_ p: Page, dark: Bool) -> LinearGradient {
-        let top = tone(base(p), dark: dark)
-        let bg = dark ? Theme.ns(0x0A0B12) : Theme.ns(0xF2F2F7)
-        func mix(_ t: CGFloat) -> Color { Color(nsColor: top.blended(withFraction: t, of: bg) ?? bg) }
-        return LinearGradient(colors: [Color(nsColor: top), mix(0.45), mix(0.85), Color(nsColor: bg)], startPoint: .top, endPoint: .bottom)
+    /// The second pool's colour: further round the wheel, and quieter.
+    static func partner(_ c: NSColor, dark: Bool) -> NSColor {
+        let h = c.hueComponent * 360
+        let hue = (h + (h < 80 ? 302 : 58)).truncatingRemainder(dividingBy: 360) / 360 // warm colours go towards rose, not green
+        return dark ? NSColor(hue: hue, saturation: c.saturationComponent, brightness: c.brightnessComponent * 0.86, alpha: 1)
+            : NSColor(hue: hue, saturation: c.saturationComponent * 0.8, brightness: c.brightnessComponent, alpha: 1)
+    }
+
+    /// A pool of light with no visible edge.
+    private static func pool(_ c: NSColor, _ center: UnitPoint, _ r: CGFloat) -> some View {
+        let at: [(Double, Double)] = [(1, 0), (0.9, 0.2), (0.65, 0.4), (0.35, 0.6), (0.1, 0.8), (0, 1)]
+        return EllipticalGradient(stops: at.map { Gradient.Stop(color: Color(nsColor: c).opacity($0.0), location: $0.1) },
+                                  center: center, startRadiusFraction: 0, endRadiusFraction: r)
+    }
+
+    /// Two soft pools of light: the section's colour at the top left, a neighbouring one at the bottom right.
+    static func glow(_ hex: UInt32, dark: Bool) -> some View {
+        let top = tone(hex, dark: dark)
+        return ZStack {
+            pool(partner(top, dark: dark), UnitPoint(x: 0.90, y: 0.74), 0.75)
+            pool(top, UnitPoint(x: 0.14, y: 0.06), 0.92)
+        }
     }
 
     var body: some View {
@@ -81,7 +97,7 @@ struct AmbientBackground: View {
         ZStack {
             Theme.bg
             ForEach(Page.allCases) { p in
-                AmbientBackground.gradient(p, dark: dark).opacity(p == page ? 1 : 0)
+                AmbientBackground.glow(AmbientBackground.base(p), dark: dark).opacity(p == page ? 1 : 0)
             }
         }
         .animation(.easeInOut(duration: 0.7), value: page)
@@ -127,7 +143,7 @@ struct PosterCard: View {
             Color.clear
                 .aspectRatio(widened ? 16.0 / 9.0 : 2.0 / 3.0, contentMode: .fit)
                 .frame(width: width.map { widened ? $0 * 1.5 * 16.0 / 9.0 : $0 })
-                .background(Theme.card)
+                .glass(14)
                 .overlay(
                     Text(item.displayTitle)
                         .font(.system(size: 13, weight: .semibold))
@@ -135,7 +151,7 @@ struct PosterCard: View {
                         .multilineTextAlignment(.center)
                         .padding(10)
                 )
-                .overlay(RemoteImage(url: item.posterURL, maxPixel: 480))
+                .overlay(RemoteImage(url: item.posterURL, maxPixel: 480, of: item))
                 .overlay {
                     if widened, let b = peekArt.backdrop { RemoteImage(url: b, maxPixel: 900).transition(.opacity) }
                 }
@@ -154,13 +170,16 @@ struct PosterCard: View {
                     }
                 }
                 .overlay(alignment: .bottom) {
-                    if let p = progress { ProgressLine(value: p).padding(8) }
+                    if let p = progress, p > 0 { ProgressLine(value: p).padding(10) }
+                }
+                .overlay(alignment: widened ? .topLeading : .bottom) { // at the foot of it, like Netflix
+                    if store.hasNewEpisode(item) { NewBadge().padding(10).padding(.bottom, (progress ?? 0) > 0 ? 12 : 0) }
                 }
                 .overlay(alignment: .topTrailing) {
                     if store.isWatched(item) { WatchedBadge().padding(7) }
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(hover ? Theme.focus : Color.clear, lineWidth: 3))
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(hover ? Theme.focus : Color.clear, lineWidth: 3))
                 .shadow(color: .black.opacity(hover ? 0.5 : 0.2), radius: hover ? 14 : 4, y: hover ? 6 : 3)
                 .scaleEffect(hover ? 1.06 : 1)
             if widened, let d = peekInfo { // like Netflix: what it is, its age rating and the summary
@@ -170,7 +189,7 @@ struct PosterCard: View {
                         if !d.cert.isEmpty { RatingBadge(cert: d.cert) }
                     }
                     if !d.overview.isEmpty {
-                        Text(d.overview).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(2)
+                        Text(d.overview).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(3)
                     }
                 }
                 .frame(width: width.map { $0 * 1.5 * 16 / 9 }, alignment: .leading)
@@ -232,10 +251,7 @@ extension PosterCard {
             if Task.isCancelled { return }
             withAnimation(Theme.ease) { widened = true }
             Task { @MainActor in
-                let kind: Tmdb.Kind = it.kind == .movie ? .movie : .tv
-                let name = it.kind == .episode ? (it.seriesName ?? it.name) : it.name
-                guard let id = await Tmdb.findId(kind, name: name, known: it.tmdb) else { return }
-                guard let d = await Tmdb.details(kind, id: id) else { return }
+                let d = await Tmdb.about(it, api: store.api)
                 if !Task.isCancelled { withAnimation(.easeOut(duration: 0.25)) { peekArt = (d.logo, d.backdrop); peekInfo = d } }
             }
             try? await Task.sleep(nanoseconds: 450_000_000)
@@ -283,15 +299,15 @@ struct ChannelCard: View {
             Color.clear
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
                 .frame(width: width)
-                .background(Theme.card)
+                .glass(14)
                 .overlay(
                     Text(initials(item.name))
                         .font(.system(size: 22, weight: .bold))
                         .foregroundStyle(.tertiary)
                 )
-                .overlay(RemoteImage(url: item.iconURL, maxPixel: 320, mode: .fit).padding(16))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(hover ? Theme.focus : Color.clear, lineWidth: 3))
+                .overlay(RemoteImage(url: item.iconURL, maxPixel: 320, mode: .fit, of: item).padding(16))
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(hover ? Theme.focus : Color.clear, lineWidth: 3))
                 .shadow(color: .black.opacity(hover ? 0.5 : 0), radius: 12, y: 5)
                 .scaleEffect(hover ? 1.06 : 1)
             Text(item.name)
@@ -428,6 +444,11 @@ struct CategoryColumn: View {
     var body: some View {
         let list = entries
         VStack(spacing: 0) {
+            Text("CATEGORIES")
+                .font(.system(size: 11, weight: .semibold)).kerning(0.8)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 2)
             List(selection: $selection) {
                 ForEach(list) { e in
                     Label {
@@ -460,7 +481,6 @@ struct CategoryColumn: View {
                     }
                 }
             }
-            Divider()
             Text("Right-click a category to favourite, rename or hide it, or swipe left to hide")
                 .font(.system(size: 11))
                 .foregroundStyle(.secondary)
@@ -469,6 +489,8 @@ struct CategoryColumn: View {
                 .padding(.horizontal, 10)
                 .frame(maxWidth: .infinity)
         }
+        .glass(20)
+        .padding(.leading, 16).padding(.vertical, 14)
         .sheet(item: $renaming) { c in RenameSheet(kind: kind, category: c).environmentObject(store) }
     }
 }

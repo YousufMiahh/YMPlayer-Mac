@@ -17,17 +17,53 @@ enum Fold {
     }
 }
 
-/// An item prepared for searching.
+/// An item prepared for searching: its words, folded, end to end as plain bytes, and where each starts.
 struct Indexed {
     let item: Item
-    let compact: String
-    let words: [String]
+    let text: [UInt8]
+    let starts: [Int]
+    /// The name proper begins at this word (after "UK:", "4K |").
+    let tag: Int
 
     init(_ i: Item) {
         item = i
-        compact = Fold.squash(i.name)
-        words = Fold.words(i.name)
+        var t: [UInt8] = [], st: [Int] = [], inWord = false, plain = true
+        t.reserveCapacity(i.name.utf8.count)
+        for u in i.name.utf8 { // nearly every name is plain letters: no need for the slow road
+            if u >= 128 { plain = false; break }
+            let c = u >= 65 && u <= 90 ? u + 32 : u
+            if (c >= 97 && c <= 122) || (c >= 48 && c <= 57) {
+                if !inWord { st.append(t.count); inWord = true }
+                t.append(c)
+            } else { inWord = false }
+        }
+        if !plain {
+            t = []; st = []
+            for w in Fold.words(i.name) { st.append(t.count); t += Array(w.utf8) }
+        }
+        text = t
+        starts = st
+        var n = 0
+        while n < st.count - 1 && n < 2 {
+            let end = st[n + 1]
+            guard end - st[n] <= 3, Match.tags.contains(String(decoding: t[st[n]..<end], as: UTF8.self)) else { break }
+            n += 1
+        }
+        tag = n
     }
+
+    func has(_ q: [UInt8], at i: Int) -> Bool {
+        guard i + q.count <= text.count else { return false }
+        for k in 0..<q.count where text[i + k] != q[k] { return false }
+        return true
+    }
+
+    func contains(_ q: [UInt8]) -> Bool {
+        if q.count > text.count { return false }
+        return text.withUnsafeBytes { h in q.withUnsafeBytes { n in memmem(h.baseAddress!, h.count, n.baseAddress!, n.count) != nil } }
+    }
+
+    func end(_ word: Int) -> Int { word + 1 < starts.count ? starts[word + 1] : text.count }
 }
 
 /// Search ranking, best first: exact name > starts with it > your words together and in order >
@@ -35,13 +71,13 @@ struct Indexed {
 /// are ignored and shorter names win ties.
 enum Match {
     struct Query {
-        let whole: String
-        let words: [String]
+        let whole: [UInt8]
+        let words: [[UInt8]]
         var usable: Bool { whole.count >= 2 }
 
         init(_ text: String) {
-            words = Fold.words(text)
-            whole = words.joined()
+            words = Fold.words(text).map { Array($0.utf8) }
+            whole = Array(words.joined())
         }
     }
 
@@ -49,59 +85,61 @@ enum Match {
                                     "ar", "in", "4k", "8k", "hd", "fhd", "uhd", "sd", "vip", "eu", "nz", "za"]
 
     static func score(_ x: Indexed, _ q: Query) -> Int {
-        guard q.usable else { return 0 }
-        let c = x.compact
-        for w in q.words where !c.contains(w) { return 0 }
-        let t = x.words
-        let start = tagLength(t)
-        let core = t[start...].joined(), full = t.joined()
-        if core == q.whole || full == q.whole { return 1000 }
-        if core.hasPrefix(q.whole) || full.hasPrefix(q.whole) { return 900 }
-        var phrase = phraseAt(t, start, q.words)
-        if phrase < 0 && start > 0 { phrase = phraseAt(t, 0, q.words) }
+        guard q.usable, !x.starts.isEmpty else { return 0 }
+        for w in q.words where !x.contains(w) { return 0 }
+        let from = x.starts[x.tag]
+        let core = x.has(q.whole, at: from), full = x.has(q.whole, at: 0)
+        if core && x.text.count - from == q.whole.count || full && x.text.count == q.whole.count { return 1000 }
+        if core || full { return 900 }
+        var phrase = phraseAt(x, x.tag, q.words)
+        if phrase < 0 && x.tag > 0 { phrase = phraseAt(x, 0, q.words) }
         if phrase >= 0 { return 800 - min(phrase, 50) }
-        if q.words.allSatisfy({ w in t.contains { $0.hasPrefix(w) } }) { return 600 }
-        if c.contains(q.whole) { return 400 }
-        return 200
+        if q.words.allSatisfy({ w in x.starts.contains { x.has(w, at: $0) } }) { return 600 }
+        return x.contains(q.whole) ? 400 : 200
     }
 
-    static func rank(_ all: [Indexed], _ text: String, max: Int) -> [Item] {
+    static func rank(_ all: [Indexed], _ text: String, max: Int) -> [Item] { search(all, text, max: max)?.hits ?? [] }
+
+    /// The best ones, and everything that matched: what you type next can only be in there, so the
+    /// next letter needn't look through it all. Nil if the search was cancelled part way.
+    static func search(_ all: [Indexed], _ text: String, max: Int) -> (hits: [Item], matched: [Indexed])? {
         let q = Query(text)
-        guard q.usable else { return [] }
-        var hits: [(Int, Indexed)] = []
-        for x in all {
+        guard q.usable else { return ([], []) }
+        var keys: [(key: Int, at: Int)] = [], matched: [Indexed] = []
+        for (i, x) in all.enumerated() {
+            if i & 1023 == 0 && Task.isCancelled { return nil }
             let s = score(x, q)
-            if s > 0 { hits.append((s, x)) }
+            if s > 0 {
+                keys.append(((1000 - s) << 16 | min(0xFFFF, x.text.count), matched.count))
+                matched.append(x)
+            }
         }
-        hits.sort { a, b in a.0 != b.0 ? a.0 > b.0 : a.1.compact.count < b.1.compact.count }
-        return hits.prefix(max).map { $0.1.item }
+        keys.sort { $0.key != $1.key ? $0.key < $1.key : $0.at < $1.at }
+        return (keys.prefix(max).map { matched[$0.at].item }, matched)
     }
 
-    static func tagLength(_ t: [String]) -> Int {
-        var i = 0
-        while i < t.count - 1 && i < 2 && t[i].count <= 3 && tags.contains(t[i]) { i += 1 }
-        return i
+    /// Whether everything `next` finds was also found by `before` ("doct" after "doc").
+    static func narrows(_ before: String, _ next: String) -> Bool {
+        let a = Fold.words(before), b = Fold.words(next)
+        guard a.joined().count >= 2 else { return false }
+        return a.allSatisfy { w in b.contains { $0.contains(w) } }
     }
 
-    static func phraseAt(_ t: [String], _ from: Int, _ q: [String]) -> Int {
-        guard !q.isEmpty, from <= t.count else { return -1 }
+    /// Your words together and in order: how many words in, or -1. The last may be only started.
+    static func phraseAt(_ x: Indexed, _ from: Int, _ q: [[UInt8]]) -> Int {
+        guard !q.isEmpty else { return -1 }
         var i = from
-        while i + q.count <= t.count {
+        while i + q.count <= x.starts.count {
             var ok = true
             for k in 0..<q.count {
-                let last = k == q.count - 1
-                if last ? !t[i + k].hasPrefix(q[k]) : t[i + k] != q[k] { ok = false; break }
+                let at = x.starts[i + k]
+                if !x.has(q[k], at: at) || (k < q.count - 1 && x.end(i + k) - at != q[k].count) { ok = false; break }
             }
             if ok { return i - from }
             i += 1
         }
-        if q.count == 1 { // "spiderman" typed as one word for "Spider-Man"
-            for i in from..<t.count {
-                var b = ""
-                var j = i
-                while j < t.count && b.count < q[0].count { b += t[j]; j += 1 }
-                if b.hasPrefix(q[0]) { return i - from }
-            }
+        if q.count == 1 && from < x.starts.count { // "spiderman" typed as one word for "Spider-Man"
+            for i in from..<x.starts.count where x.has(q[0], at: x.starts[i]) { return i - from }
         }
         return -1
     }

@@ -44,7 +44,7 @@ struct YMPlayerApp: App {
 struct RootView: View {
     @EnvironmentObject var store: AppStore
     @EnvironmentObject var epg: EpgStore
-    @State private var intro = true // the logo animation at launch
+    @State private var intro = false // the logo animation at launch
 
     var body: some View {
         Group {
@@ -77,6 +77,15 @@ struct RootView: View {
         }
         .tint(Theme.accent)
         .background(WindowFinder())
+        .task { // pictures of each screen (test branch only)
+            let e = ProcessInfo.processInfo.environment
+            NSApp.activate(ignoringOtherApps: true)
+            if let p = e["YM_PAGE"].flatMap({ Page(rawValue: $0) }) { store.page = p }
+            try? await Task.sleep(nanoseconds: 9_000_000_000)
+            if let d = e["YM_DETAIL"] { store.detail = (store.items[.series] ?? []).first { $0.id == d } ?? (store.items[.movie] ?? []).first { $0.id == d } }
+            if let d = e["YM_PLAY"], let it = (store.items[.movie] ?? []).first(where: { $0.id == d }) ?? (store.items[.live] ?? []).first(where: { $0.id == d }) { store.play(it, list: store.items[it.kind] ?? []) }
+            if let d = e["YM_EP"], let s = (store.items[.series] ?? []).first(where: { $0.streamId == d }), let i = try? await store.api?.seriesInfo(s) { store.play(i.allEpisodes[1], list: i.allEpisodes, from: 625) }
+        }
     }
 
     private var playing: Bool { store.session != nil && !store.mini }
@@ -123,7 +132,7 @@ struct RootView: View {
                         Text(t)
                             .font(.system(size: 13, weight: .semibold))
                             .padding(.horizontal, 16).padding(.vertical, 10)
-                            .background(.ultraThinMaterial, in: Capsule())
+                            .glass(20, .sheet)
                             .padding(.bottom, 24)
                             .transition(.opacity)
                     }
@@ -198,7 +207,7 @@ struct WhatsNewSheet: View {
             HStack {
                 Spacer()
                 Button("Got It") { dismiss() }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.primary)
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
             }

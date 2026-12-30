@@ -1,0 +1,56 @@
+name: Mac screenshots
+
+on:
+  push:
+    branches: [ glass ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodebuild -version
+
+      - name: Sync format check (same as the other apps)
+        run: |
+          cat Sources/SyncCore.swift Tools/synccheck.swift > /tmp/synccheck.swift
+          swift /tmp/synccheck.swift
+
+      - name: Generate project
+        run: |
+          xcodegen generate
+          pod install --repo-update
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -workspace YMPlayer.xcworkspace -scheme YMPlayer -configuration Release -destination 'platform=macOS' \
+            -derivedDataPath build ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO MARKETING_VERSION=1.0.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} build 2>&1 | tee build.log | grep -E "error:|warning: unre|BUILD|\*\*" || true
+          test -d "build/Build/Products/Release/YM Player.app"
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          msg=$(grep -E "error:" build.log | sort -u | head -40)
+          msg="${msg//'%'/'%25'}"; msg="${msg//$'\n'/'%0A'}"; msg="${msg//$'\r'/'%0D'}"
+          echo "::error title=Build failed::$msg"
+
+      - name: Pictures
+        timeout-minutes: 15
+        run: |
+          which ffmpeg || brew install ffmpeg
+          cd tools/shots; npm init -y >/dev/null; npm i sharp >/dev/null; bash drive.sh
+      - name: Keep the pictures on this branch
+        if: always()
+        run: |
+          git config user.name shots; git config user.email shots@users.noreply.github.com
+          git add -f tools/shots/out && git commit -q -m "Pictures from the virtual Mac" && git push -q origin HEAD:glass

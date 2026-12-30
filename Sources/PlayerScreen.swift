@@ -67,8 +67,8 @@ struct PlayerScreen: View {
                             Text(skipRecap ? "Skip Recap" : "Skip Intro")
                                 .font(.system(size: 16, weight: .bold))
                                 .padding(.horizontal, 22).padding(.vertical, 12)
-                                .background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(.white.opacity(0.85), lineWidth: 1.5))
+                                .foregroundStyle(Theme.onFocus)
+                                .glass(22, .focus)
                         }
                         .buttonStyle(.plain)
                         .foregroundStyle(.white)
@@ -76,7 +76,7 @@ struct PlayerScreen: View {
                     }
                 }
                 .padding(.trailing, 34)
-                .padding(.bottom, controls ? 130 : 44)
+                .padding(.bottom, controls ? 146 : 44)
                 .transition(.opacity)
             }
             if let nx = store.upNext, showNext {
@@ -91,7 +91,7 @@ struct PlayerScreen: View {
                     }
                 }
                 .padding(.trailing, 34)
-                .padding(.bottom, controls ? 130 : 44)
+                .padding(.bottom, controls ? 146 : 44)
                 .transition(.move(edge: .trailing).combined(with: .opacity))
             }
             if cast.isCasting {
@@ -103,7 +103,7 @@ struct PlayerScreen: View {
                     Text(t)
                         .font(.system(size: 15, weight: .semibold))
                         .padding(.horizontal, 16).padding(.vertical, 10)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        .glass(20, .sheet)
                         .padding(.top, 70)
                     Spacer()
                 }
@@ -186,51 +186,37 @@ struct PlayerScreen: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 380)
             HStack {
-                Button("Try Again") { player.retry() }.buttonStyle(.borderedProminent)
+                Button("Try Again") { player.retry() }.buttonStyle(.primary)
                 Button("Close") { store.closePlayer() }
             }
             .controlSize(.large)
         }
         .padding(30)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .buttonStyle(.glassy)
+        .glass(26, .sheet)
     }
 
     private var overlay: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 22) {
-                // Netflix-style: Back, Play From Beginning, Next, Episodes along the top left
+            // Back, and what's playing, at the top left
+            HStack(spacing: 12) {
                 Button { store.closePlayer() } label: {
-                    Image(systemName: "arrow.left").font(.system(size: 22, weight: .semibold)).frame(width: 30, height: 30)
+                    Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold)).frame(width: 46, height: 46)
+                        .glass(23, .sheet)
+                        .contentShape(Circle())
                 }
                 .help("Back (Esc)")
-                if !live {
-                    Button { player.seek(0); if !player.playing { player.togglePause() }; store.show("Playing from the beginning") } label: {
-                        Image(systemName: "gobackward").font(.system(size: 21, weight: .semibold)).frame(width: 30, height: 30)
-                    }
-                    .help("Play From Beginning")
-                    if store.upNext != nil {
-                        Button { store.playNext() } label: {
-                            Image(systemName: "forward.end").font(.system(size: 20, weight: .semibold)).frame(width: 30, height: 30)
-                        }
-                        .help(store.hasNextEpisode ? "Next Episode" : "Next in Queue")
-                    }
-                    if item?.kind == .episode { episodesMenu }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.system(size: 17, weight: .bold)).lineLimit(1)
+                    if let s = subtitle, !s.isEmpty { Text(s).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.75)).lineLimit(1) }
                 }
+                .padding(.horizontal, 18).padding(.vertical, 10)
+                .glass(18, .sheet)
+                .frame(maxWidth: 620, alignment: .leading)
                 Spacer()
-                // The title at the top right, while paused (or always for live channels)
-                if live || !player.playing {
-                    VStack(alignment: .trailing, spacing: 3) {
-                        Text(title).font(.system(size: 20, weight: .bold)).lineLimit(1)
-                        if let s = subtitle, !s.isEmpty { Text(s).font(.system(size: 14, weight: .medium)).foregroundStyle(.white.opacity(0.85)).lineLimit(1) }
-                    }
-                    .frame(maxWidth: 520, alignment: .trailing)
-                    .transition(.opacity)
-                }
             }
             .padding(.horizontal, 26)
             .padding(.top, 34)
-            .padding(.bottom, 50)
-            .background(LinearGradient(colors: [.black.opacity(0.8), .clear], startPoint: .top, endPoint: .bottom))
 
             Spacer()
 
@@ -249,46 +235,59 @@ struct PlayerScreen: View {
                         Text("-" + Fmt.clock(player.duration - (scrub ?? player.time))).font(.system(size: 12, weight: .medium).monospacedDigit())
                     }
                 }
-                HStack(spacing: 24) {
-                    if live {
-                        Button { store.step(-1) } label: { Image(systemName: "chevron.up") }.help("Previous channel (↑)")
-                        Button { store.step(1) } label: { Image(systemName: "chevron.down") }.help("Next channel (↓)")
-                    } else {
-                        Button { player.jump(-10) } label: { Image(systemName: "gobackward.10") }.help("Back 10 seconds (←)")
-                        Button { player.togglePause() } label: {
-                            Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.system(size: 30))
-                        }
-                        .help("Play / pause (Space)")
-                        Button { player.jump(10) } label: { Image(systemName: "goforward.10") }.help("Forward 10 seconds (→)")
-                        if store.upNext != nil {
-                            Button { nextFired = true; store.playNext() } label: {
-                                Label(store.hasNextEpisode ? "Next Episode" : "Next in Queue", systemImage: "forward.end.fill")
+                ZStack {
+                    // Middle: back, pause, forward (or the channels)
+                    HStack(spacing: 26) {
+                        if live {
+                            Button { store.step(-1) } label: { Image(systemName: "chevron.up") }.help("Previous channel (↑)")
+                            Button { store.step(1) } label: { Image(systemName: "chevron.down") }.help("Next channel (↓)")
+                        } else {
+                            Button { player.jump(-10) } label: { Image(systemName: "gobackward.10") }.help("Back 10 seconds (←)")
+                            Button { player.togglePause() } label: {
+                                Image(systemName: player.playing ? "pause.fill" : "play.fill").font(.system(size: 26)).frame(width: 30)
                             }
-                            .font(.system(size: 14, weight: .semibold))
+                            .help("Play / pause (Space)")
+                            Button { player.jump(10) } label: { Image(systemName: "goforward.10") }.help("Forward 10 seconds (→)")
                         }
                     }
-                    Spacer()
-                    tracksMenus
-                    HStack(spacing: 8) {
-                        Button { player.muted.toggle() } label: {
-                            Image(systemName: player.muted || player.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                    HStack(spacing: 18) {
+                        tracksMenus
+                        if !live {
+                            Button { player.seek(0); if !player.playing { player.togglePause() }; store.show("Playing from the beginning") } label: {
+                                Image(systemName: "gobackward")
+                            }
+                            .help("Play From Beginning")
+                            if item?.kind == .episode { episodesMenu }
+                            if store.upNext != nil {
+                                Button { nextFired = true; store.playNext() } label: {
+                                    Label(store.hasNextEpisode ? "Next Episode" : "Next in Queue", systemImage: "forward.end.fill").lineLimit(1)
+                                }
+                                .font(.system(size: 13, weight: .semibold))
+                            }
                         }
-                        .help("Mute (M)")
-                        Slider(value: $player.volume, in: 0...200).frame(width: 110).controlSize(.small)
+                        Spacer()
+                        HStack(spacing: 8) {
+                            Button { player.muted.toggle() } label: {
+                                Image(systemName: player.muted || player.volume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                            }
+                            .help("Mute (M)")
+                            Slider(value: $player.volume, in: 0...200).frame(width: 100).controlSize(.small)
+                        }
+                        AirPlayButton(cast: cast)
+                            .frame(width: 26, height: 26)
+                            .help("Watch on Apple TV or an AirPlay TV")
+                        CastMenu(cast: cast, browser: cast.browser)
+                        Button { store.enterMini() } label: { Image(systemName: "pip.enter") }.help("Picture in picture (P)")
+                        Button { toggleFullScreen() } label: { Image(systemName: "arrow.up.left.and.arrow.down.right") }.help("Full screen (F)")
                     }
-                    AirPlayButton(cast: cast)
-                        .frame(width: 26, height: 26)
-                        .help("Watch on Apple TV or an AirPlay TV")
-                    CastMenu(cast: cast, browser: cast.browser)
-                    Button { store.enterMini() } label: { Image(systemName: "pip.enter") }.help("Picture in picture (P)")
-                    Button { toggleFullScreen() } label: { Image(systemName: "arrow.up.left.and.arrow.down.right") }.help("Full screen (F)")
                 }
-                .font(.system(size: 20))
+                .font(.system(size: 18))
             }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
+            .glass(26, .sheet)
             .padding(.horizontal, 26)
             .padding(.bottom, 24)
-            .padding(.top, 50)
-            .background(LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom))
         }
         .buttonStyle(.plain)
         .foregroundStyle(.white)
@@ -306,7 +305,7 @@ struct PlayerScreen: View {
             } else {
                 episodeButtons(list, all: list)
             }
-        } label: { Image(systemName: "rectangle.stack").font(.system(size: 20, weight: .semibold)) }
+        } label: { Image(systemName: "rectangle.stack") }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
@@ -471,7 +470,7 @@ struct PlayerScreen: View {
     }
 }
 
-/// Netflix-style "Next Episode" card: the button fills up, then the next one plays.
+/// What's next: its picture, "NEXT UP IN 10" and its name. The button fills up, then it plays.
 private struct NextCard: View {
     let item: Item
     let label: String
@@ -480,47 +479,48 @@ private struct NextCard: View {
     let close: () -> Void
 
     var body: some View {
-        HStack(spacing: 14) {
-            RemoteImage(url: item.kind == .episode ? (item.iconURL ?? item.posterURL) : item.posterURL, maxPixel: 400)
-                .frame(width: 150, height: 84)
-                .background(Theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-            VStack(alignment: .leading, spacing: 6) {
-                Text(label.uppercased()).font(.system(size: 11, weight: .bold)).foregroundStyle(.white.opacity(0.7))
-                Text(item.kind == .episode ? (item.episodeLabel.map { $0 + "  ·  " } ?? "") + item.name : item.name)
-                    .font(.system(size: 15, weight: .semibold))
-                    .lineLimit(2)
-                    .frame(maxWidth: 230, alignment: .leading)
-                HStack(spacing: 8) {
-                    Button(action: play) {
-                        ZStack(alignment: .leading) {
-                            GeometryReader { g in
-                                Rectangle().fill(.white).frame(width: g.size.width * fill)
-                            }
-                            Label("Play Now", systemImage: "play.fill")
-                                .font(.system(size: 13, weight: .bold))
-                                .foregroundStyle(.white)
-                                .blendMode(.difference)
-                                .padding(.horizontal, 14)
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                RemoteImage(url: item.kind == .episode ? (item.iconURL ?? item.posterURL) : item.posterURL, maxPixel: 400, of: item)
+                    .frame(width: 107, height: 60)
+                    .glass(10)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("NEXT UP IN \(max(0, Int(((1 - fill) * 10).rounded(.up))))")
+                        .font(.system(size: 11, weight: .semibold).monospacedDigit()).kerning(0.8).foregroundStyle(.white.opacity(0.65))
+                    Text(item.kind == .episode ? (item.episodeLabel.map { $0 + "  ·  " } ?? "") + item.name : item.name)
+                        .font(.system(size: 15, weight: .semibold))
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 10) {
+                Button(action: close) {
+                    Text("Watch credits")
+                        .font(.system(size: 14, weight: .semibold))
+                        .padding(.horizontal, 18)
+                        .frame(height: 40)
+                        .background(.white.opacity(0.18), in: Capsule())
+                }
+                Button(action: play) {
+                    let text = Label(label, systemImage: "play.fill").font(.system(size: 14, weight: .semibold)).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    GeometryReader { g in // dark words over the filled part, white over the rest
+                        ZStack {
+                            Color.white.opacity(0.25)
+                            text.foregroundStyle(.white)
+                            ZStack { Color.white; text.foregroundStyle(Color(hex: 0x0B0B0F)) }
+                                .mask(alignment: .leading) { Rectangle().frame(width: g.size.width * fill) }
                         }
-                        .frame(width: 130, height: 32)
-                        .background(.white.opacity(0.25))
-                        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
                     }
-                    Button(action: close) {
-                        Text("Hide")
-                            .font(.system(size: 13, weight: .semibold))
-                            .frame(height: 32)
-                            .padding(.horizontal, 12)
-                            .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 5, style: .continuous))
-                    }
+                    .frame(height: 40)
+                    .clipShape(Capsule())
                 }
             }
         }
-        .padding(14)
-        .background(.black.opacity(0.72), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .padding(16)
+        .frame(width: 380)
+        .glass(24, .sheet)
         .buttonStyle(.plain)
         .foregroundStyle(.white)
-        .compositingGroup()
     }
 }

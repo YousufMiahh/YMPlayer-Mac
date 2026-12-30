@@ -70,6 +70,9 @@ final class AppStore: ObservableObject {
     @Published var toast: String?
     @Published var recRows: [RecRow] = []
     @Published var segments: Segments?
+    /// Series with new episodes (see NewEpisodes).
+    @Published var newEps: [String: NewEpisodes.Seen] = [:]
+    var newEpsRun: (account: UUID?, at: Double) = (nil, 0)
 
     let player = PlayerModel()
     let preview = PlayerModel()
@@ -210,6 +213,8 @@ final class AppStore: ObservableObject {
             await loadTop10()
             downloads.pump()
             await loadRecs()
+            await checkNewEpisodes()
+            for k in [Kind.live, .movie, .series] { _ = await searchIndex(k) } // Search is ready before you get there
         }
         Task { await refreshAccountInfo() }
     }
@@ -841,6 +846,7 @@ final class AppStore: ObservableObject {
     private func userDataURL(_ id: UUID) -> URL { Storage.support.appendingPathComponent("account-\(id.uuidString).json") }
 
     private func loadUserData() {
+        loadNewEpisodes()
         guard let id = currentId, let d = try? Data(contentsOf: userDataURL(id)), let u = try? JSONDecoder().decode(UserData.self, from: d) else {
             data = UserData()
             return

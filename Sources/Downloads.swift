@@ -382,7 +382,7 @@ private struct DownloadRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            RemoteImage(url: entry.item.posterURL, maxPixel: 200)
+            RemoteImage(url: entry.item.posterURL, maxPixel: 200, of: entry.item)
                 .frame(width: 44, height: 66)
                 .background(Theme.card)
                 .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))

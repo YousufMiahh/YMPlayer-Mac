@@ -53,7 +53,7 @@ struct TourSheet: View {
                 Button(step == steps.count - 1 ? "Done" : "Next") {
                     if step == steps.count - 1 { store.finishTour() } else { withAnimation(Theme.ease) { step += 1 } }
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.primary)
                 .keyboardShortcut(.defaultAction)
             }
             .controlSize(.large)

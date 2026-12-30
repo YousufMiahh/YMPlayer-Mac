@@ -15,8 +15,7 @@ struct VODView: View {
     var body: some View {
         HStack(spacing: 0) {
             CategoryColumn(kind: kind, selection: $category)
-                .frame(width: 250)
-            Divider()
+                .frame(width: 262)
             content
         }
         .navigationTitle(kind.title)
@@ -82,7 +81,7 @@ struct VODView: View {
         }
         let k = kind
         searchTask = Task {
-            try? await Task.sleep(nanoseconds: 200_000_000)
+            try? await Task.sleep(nanoseconds: 100_000_000)
             if Task.isCancelled { return }
             let idx = await store.searchIndex(k)
             let hits = await Task.detached { Match.rank(idx, q, max: 300) }.value

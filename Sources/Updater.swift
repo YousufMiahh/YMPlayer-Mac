@@ -209,7 +209,7 @@ struct UpdateBanner: View {
                 Text(updater.status + "  \(Int(p * 100))%").font(.system(size: 13, weight: .semibold)).monospacedDigit()
             }
             .padding(.horizontal, 16).padding(.vertical, 10)
-            .background(.ultraThinMaterial, in: Capsule())
+            .glass(20, .sheet)
             .padding(.bottom, 24)
             .transition(.opacity)
         }
