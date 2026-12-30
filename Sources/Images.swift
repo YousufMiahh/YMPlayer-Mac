@@ -85,6 +85,9 @@ struct RemoteImage: View {
     var mode: ContentMode = .fill
     /// The channel, film or series, so a picture can be found when the provider's won't load.
     var of: Item? = nil
+    /// Letters shown until (or unless) there's a picture: never behind one, as logos are see-through.
+    var letters: String? = nil
+    var lettersSize: CGFloat = 11
     @State private var image: NSImage?
 
     var body: some View {
@@ -95,6 +98,8 @@ struct RemoteImage: View {
                     .interpolation(.high)
                     .aspectRatio(contentMode: mode)
                     .transition(.opacity)
+            } else if let l = letters {
+                Text(l).font(.system(size: lettersSize, weight: .bold)).foregroundStyle(.tertiary)
             }
         }
         .animation(.easeOut(duration: 0.3), value: image != nil)

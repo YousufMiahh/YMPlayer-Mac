@@ -158,8 +158,7 @@ struct ChannelRow: View {
                 .frame(width: 36, alignment: .trailing)
             ZStack {
                 RoundedRectangle(cornerRadius: 6).fill(Theme.card)
-                Text(initials(channel.name)).font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)
-                RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit, of: channel).padding(4)
+                RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit, of: channel, letters: initials(channel.name)).padding(4)
             }
             .frame(width: 60, height: 34)
             VStack(alignment: .leading, spacing: 3) {
@@ -378,8 +377,7 @@ struct GuideRow: View {
         HStack(spacing: 4) {
             HStack(spacing: 8) {
                 ZStack {
-                    Text(initials(channel.name)).font(.system(size: 11, weight: .bold)).foregroundStyle(.tertiary)
-                    RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit, of: channel)
+                    RemoteImage(url: channel.iconURL, maxPixel: 160, mode: .fit, of: channel, letters: initials(channel.name))
                 }
                 .frame(width: 50, height: 30)
                 Text(channel.name).font(.system(size: 12, weight: .medium)).lineLimit(2)

@@ -291,6 +291,7 @@ struct PlayerScreen: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(.white)
+        .tint(.white)
     }
 
     /// Every episode of the series, by season, with the one playing ticked; choosing one plays it.

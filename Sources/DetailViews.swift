@@ -258,15 +258,16 @@ struct SeriesDetail: View {
                                 Button { showEpisodes(t.ep) } label: { Label("Episodes & More", systemImage: "list.bullet") }
                                 if !t.resume { AudioSubtitlesMenu() }
                             }
-                            Button { store.toggleFavourite(item) } label: {
-                                Label(store.isFavourite(item) ? "Favourite" : "Add to Favourites", systemImage: store.isFavourite(item) ? "heart.fill" : "heart")
+                            Button { store.toggleFavourite(item) } label: { // the picture alone: the row has to fit
+                                Image(systemName: store.isFavourite(item) ? "heart.fill" : "heart")
                             }
+                            .help(store.isFavourite(item) ? "Remove from Favourites" : "Add to Favourites")
+                            .accessibilityLabel(store.isFavourite(item) ? "Remove from Favourites" : "Add to Favourites")
                             if let id = TrailerSheet.youtubeId(info?.trailer) {
                                 Button { trailer = id } label: { Label("Trailer", systemImage: "film") }
                             }
                         }
                         .buttonStyle(.glassy)
-                        .controlSize(.large)
                         .padding(.top, 4)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

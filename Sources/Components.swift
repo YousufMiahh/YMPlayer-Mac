@@ -300,12 +300,7 @@ struct ChannelCard: View {
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
                 .frame(width: width)
                 .glass(14)
-                .overlay(
-                    Text(initials(item.name))
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(.tertiary)
-                )
-                .overlay(RemoteImage(url: item.iconURL, maxPixel: 320, mode: .fit, of: item).padding(16))
+                .overlay(RemoteImage(url: item.iconURL, maxPixel: 320, mode: .fit, of: item, letters: initials(item.name), lettersSize: 22).padding(16))
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(hover ? Theme.focus : Color.clear, lineWidth: 3))
                 .shadow(color: .black.opacity(hover ? 0.5 : 0), radius: 12, y: 5)

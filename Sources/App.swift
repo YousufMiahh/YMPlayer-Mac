@@ -20,7 +20,7 @@ struct YMPlayerApp: App {
                 .environmentObject(store)
                 .environmentObject(store.guide)
                 .environmentObject(store.downloads)
-                .frame(minWidth: 1100, minHeight: 680)
+                .frame(minWidth: 1000, minHeight: 600)
         }
         .defaultSize(width: 1440, height: 900)
         .commands {

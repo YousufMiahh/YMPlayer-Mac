@@ -6,6 +6,7 @@ for i in $(seq 11); do echo "file one.mp4"; done > l.txt
 ffmpeg -v error -f concat -i l.txt -c copy -movflags +faststart film.mp4; ffmpeg -v error -f concat -i l.txt -c copy -f mpegts live.ts
 node server.mjs > server.log 2>&1 &
 "$APP" & sleep 8; screencapture -x out/00-login.png; kill %2; sleep 1
+defaults write com.apple.dock autohide -bool true; killall Dock; sleep 2
 node seedmac.mjs > seed.sh; bash seed.sh
 s() { n=$1; w=$2; shift 2; env "$@" "$APP" > app.log 2>&1 & p=$!; sleep $w; screencapture -x out/$n.png; echo "$n $(kill -0 $p 2>&1 && echo alive)"; }
 k() { kill $p; sleep 1; }
