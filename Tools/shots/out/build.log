@@ -1,0 +1,969 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -workspace YMPlayer.xcworkspace -scheme YMPlayer -configuration Release -destination platform=macOS -derivedDataPath build ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO MARKETING_VERSION=1.0.3 CURRENT_PROJECT_VERSION=3 build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_REQUIRED = NO
+    CURRENT_PROJECT_VERSION = 3
+    MARKETING_VERSION = 1.0.3
+    ONLY_ACTIVE_ARCH = YES
+
+2026-12-30 21:25:24.828 xcodebuild[1641:8221] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:ae0002108082f9c238c8ca8fdbba371026a102dc, name:My Mac }
+{ platform:macOS, arch:x86_64, id:ae0002108082f9c238c8ca8fdbba371026a102dc, name:My Mac }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'YMPlayer' in project 'YMPlayer'
+        ➜ Implicit dependency on target 'Pods-YMPlayer' in project 'Pods' via file 'Pods_YMPlayer.framework' in build phase 'Link Binary'
+    Target 'Pods-YMPlayer' in project 'Pods'
+        ➜ Explicit dependency on target 'VLCKit' in project 'Pods'
+    Target 'VLCKit' in project 'Pods' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool -V
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 855271d2b65154fc580c0133d1536b58
+Build description path: /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/XCBuildData/855271d2b65154fc580c0133d1536b58.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer-3746fb312154b3a4044a81af58f8e2bb-VFS/all-product-headers.yaml
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer-3746fb312154b3a4044a81af58f8e2bb-VFS/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-8699adb1dd336b26511df848a716bd42-VFS/all-product-headers.yaml
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-8699adb1dd336b26511df848a716bd42-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/Script-D53CC4C81EE0BDF20C8376EB2739EBD9.sh (in target 'VLCKit' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/Script-D53CC4C81EE0BDF20C8376EB2739EBD9.sh
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/OutputFileList-D53CC4C81EE0BDF20C8376EB2739EBD9-VLCKit-xcframeworks-output-files-33bcb42c02033446377d99d487aff4ef-resolved.xcfilelist (in target 'VLCKit' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/OutputFileList-D53CC4C81EE0BDF20C8376EB2739EBD9-VLCKit-xcframeworks-output-files-33bcb42c02033446377d99d487aff4ef-resolved.xcfilelist
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/InputFileList-D53CC4C81EE0BDF20C8376EB2739EBD9-VLCKit-xcframeworks-input-files-d51d358daae9e05b4a6dd4a81a8d4ab3-resolved.xcfilelist (in target 'VLCKit' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/InputFileList-D53CC4C81EE0BDF20C8376EB2739EBD9-VLCKit-xcframeworks-input-files-d51d358daae9e05b4a6dd4a81a8d4ab3-resolved.xcfilelist
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.hmap (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.DependencyStaticMetadataFileList (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.DependencyMetadataFileList (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-project-headers.hmap (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-own-target-headers.hmap (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-generated-files.hmap (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-target-headers.hmap (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-non-framework-target-headers.hmap (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-E99F81AB38C18A5561163555.sh (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-E99F81AB38C18A5561163555.sh
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-BC5C37EC244482C3E59851ED.sh (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-BC5C37EC244482C3E59851ED.sh
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/OutputFileList-BC5C37EC244482C3E59851ED-Pods-YMPlayer-frameworks-Release-output-files-b7ad8c05dee0dbf031b3da70c937fc0a-resolved.xcfilelist (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/OutputFileList-BC5C37EC244482C3E59851ED-Pods-YMPlayer-frameworks-Release-output-files-b7ad8c05dee0dbf031b3da70c937fc0a-resolved.xcfilelist
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer_const_extract_protocols.json (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer-OutputFileMap.json (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftFileList (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftConstValuesFileList (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.LinkFileList (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/InputFileList-BC5C37EC244482C3E59851ED-Pods-YMPlayer-frameworks-Release-input-files-e90d411ab50dc395cb2f1291cc29de65-resolved.xcfilelist (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/InputFileList-BC5C37EC244482C3E59851ED-Pods-YMPlayer-frameworks-Release-input-files-e90d411ab50dc395cb2f1291cc29de65-resolved.xcfilelist
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/Entitlements.plist (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer.hmap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer.DependencyStaticMetadataFileList (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer.DependencyMetadataFileList (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-project-headers.hmap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-own-target-headers.hmap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-generated-files.hmap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-all-target-headers.hmap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-all-non-framework-target-headers.hmap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+'-std=gnu11' -fobjc-arc -fobjc-weak -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex' '-fmodule-name=Pods_YMPlayer' -fpascal-strings -Os -fno-common '-DPOD_CONFIGURATION_RELEASE=1' '-DCOCOAPODS=1' '-DNS_BLOCK_ASSERTIONS=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -g -iquote /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-generated-files.hmap -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-own-target-headers.hmap -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-all-non-framework-target-headers.hmap -ivfsoverlay /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-8699adb1dd336b26511df848a716bd42-VFS/all-product-headers.yaml -iquote /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-project-headers.hmap -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/include -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources-normal/arm64 -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/arm64 -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer.LinkFileList (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+'-std=gnu11' -fmodules -gmodules '-fmodules-cache-path=/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex' '-fmodule-name=Pods_YMPlayer' -fpascal-strings -Os -fno-common '-DPOD_CONFIGURATION_RELEASE=1' '-DCOCOAPODS=1' -g -iquote /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-generated-files.hmap -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-own-target-headers.hmap -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-all-non-framework-target-headers.hmap -ivfsoverlay /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-8699adb1dd336b26511df848a716bd42-VFS/all-product-headers.yaml -iquote /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Pods_YMPlayer-project-headers.hmap -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/include -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources-normal/arm64 -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/arm64 -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit
+
+WriteAuxiliaryFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/Pods_YMPlayer_vers.c (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    write-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/Pods_YMPlayer_vers.c
+
+CpHeader /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Headers/Pods-YMPlayer-umbrella.h /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-umbrella.h (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-umbrella.h /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Headers
+
+Copy /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/module.modulemap /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer.modulemap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer.modulemap /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/module.modulemap
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Frameworks (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Frameworks
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app
+
+SymLink /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/Current A (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/ln -sfh A /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/Current
+
+SymLink /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Resources Versions/Current/Resources (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/ln -sfh Versions/Current/Resources /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Resources
+
+SymLink /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Pods_YMPlayer Versions/Current/Pods_YMPlayer (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/ln -sfh Versions/Current/Pods_YMPlayer /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Pods_YMPlayer
+
+SymLink /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Modules Versions/Current/Modules (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/ln -sfh Versions/Current/Modules /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Modules
+
+SymLink /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Headers Versions/Current/Headers (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/ln -sfh Versions/Current/Headers /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Headers
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Resources (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Resources
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Headers (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Headers
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework
+
+CreateBuildDirectory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/VLCKit
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-create-build-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/VLCKit
+
+Copy /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Modules/module.modulemap /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/module.modulemap (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/module.modulemap /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Modules
+
+PhaseScriptExecution [CP]\ Copy\ XCFrameworks /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/Script-D53CC4C81EE0BDF20C8376EB2739EBD9.sh (in target 'VLCKit' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /bin/sh -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/VLCKit.build/Script-D53CC4C81EE0BDF20C8376EB2739EBD9.sh
+Selected xcframework slice macos-arm64_x86_64
+rsync --delete -av --filter P .*.?????? --links --filter "- CVS/" --filter "- .svn/" --filter "- .git/" --filter "- .hg/" "/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit/VLCKit.xcframework/macos-arm64_x86_64/*" "/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit"
+Transfer starting: 79 files
+VLCKit.framework/
+VLCKit.framework/Headers
+VLCKit.framework/Modules
+VLCKit.framework/PrivateHeaders
+VLCKit.framework/Resources
+VLCKit.framework/VLCKit
+VLCKit.framework/Versions/
+VLCKit.framework/Versions/Current
+VLCKit.framework/Versions/A/
+VLCKit.framework/Versions/A/VLCKit
+VLCKit.framework/Versions/A/Headers/
+VLCKit.framework/Versions/A/Headers/VLCAdjustFilter.h
+VLCKit.framework/Versions/A/Headers/VLCAudio.h
+VLCKit.framework/Versions/A/Headers/VLCAudioEqualizer.h
+VLCKit.framework/Versions/A/Headers/VLCConsoleLogger.h
+VLCKit.framework/Versions/A/Headers/VLCDialogProvider.h
+VLCKit.framework/Versions/A/Headers/VLCEventsConfiguration.h
+VLCKit.framework/Versions/A/Headers/VLCFileLogger.h
+VLCKit.framework/Versions/A/Headers/VLCFilter.h
+VLCKit.framework/Versions/A/Headers/VLCKit.h
+VLCKit.framework/Versions/A/Headers/VLCLibrary.h
+VLCKit.framework/Versions/A/Headers/VLCLogMessageFormatter.h
+VLCKit.framework/Versions/A/Headers/VLCLogging.h
+VLCKit.framework/Versions/A/Headers/VLCMedia.h
+VLCKit.framework/Versions/A/Headers/VLCMediaDiscoverer.h
+VLCKit.framework/Versions/A/Headers/VLCMediaLibrary.h
+VLCKit.framework/Versions/A/Headers/VLCMediaList.h
+VLCKit.framework/Versions/A/Headers/VLCMediaListPlayer.h
+VLCKit.framework/Versions/A/Headers/VLCMediaMetaData.h
+VLCKit.framework/Versions/A/Headers/VLCMediaPlayer.h
+VLCKit.framework/Versions/A/Headers/VLCMediaThumbnailer.h
+VLCKit.framework/Versions/A/Headers/VLCRendererDiscoverer.h
+VLCKit.framework/Versions/A/Headers/VLCRendererItem.h
+VLCKit.framework/Versions/A/Headers/VLCStreamOutput.h
+VLCKit.framework/Versions/A/Headers/VLCStreamSession.h
+VLCKit.framework/Versions/A/Headers/VLCTime.h
+VLCKit.framework/Versions/A/Headers/VLCTranscoder.h
+VLCKit.framework/Versions/A/Headers/VLCVideoLayer.h
+VLCKit.framework/Versions/A/Headers/VLCVideoView.h
+VLCKit.framework/Versions/A/Headers/vlc/
+VLCKit.framework/Versions/A/Headers/vlc/deprecated.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_dialog.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_events.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_media.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_media_discoverer.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_media_library.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_media_list.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_media_list_player.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_media_player.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_picture.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_renderer_discoverer.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_version.h
+VLCKit.framework/Versions/A/Headers/vlc/libvlc_vlm.h
+VLCKit.framework/Versions/A/Headers/vlc/vlc.h
+VLCKit.framework/Versions/A/Modules/
+VLCKit.framework/Versions/A/Modules/module.modulemap
+VLCKit.framework/Versions/A/PrivateHeaders/
+VLCKit.framework/Versions/A/PrivateHeaders/VLCCustomDialogProvider.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCEmbeddedDialogProvider.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCEventsHandler.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCFilter+Internal.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCHelperCode.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCLibVLCBridging.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCMediaPlayer+Internal.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCVideoCommon.h
+VLCKit.framework/Versions/A/PrivateHeaders/VLCiOSLegacyDialogProvider.h
+VLCKit.framework/Versions/A/PrivateHeaders/vlc-plugins-MacOSX.h
+VLCKit.framework/Versions/A/Resources/
+VLCKit.framework/Versions/A/Resources/Info.plist
+VLCKit.framework/Versions/A/_CodeSignature/
+VLCKit.framework/Versions/A/_CodeSignature/CodeResources
+dSYMs/
+dSYMs/VLCKit.framework.dSYM/
+dSYMs/VLCKit.framework.dSYM/Contents/
+dSYMs/VLCKit.framework.dSYM/Contents/Info.plist
+dSYMs/VLCKit.framework.dSYM/Contents/Resources/
+dSYMs/VLCKit.framework.dSYM/Contents/Resources/DWARF/
+dSYMs/VLCKit.framework.dSYM/Contents/Resources/DWARF/VLCKit
+
+sent 422034245 bytes  received 1438 bytes  92045033 bytes/sec
+total size is 421973958  speedup is 1.00
+Copied /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit/VLCKit.xcframework/macos-arm64_x86_64 to /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit
+
+ProcessProductPackaging "" /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent
+
+ProcessProductPackagingDER /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent.der (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /usr/bin/derq query -f xml -i /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent.der --raw
+
+ProcessInfoPlistFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Resources/Info.plist /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-Info.plist (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    builtin-infoPlistUtility /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-Info.plist -producttype com.apple.product-type.framework -expandbuildsettings -platform macosx -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Resources/Info.plist
+
+ScanDependencies /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-dummy.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    
+    Using response file: /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.o.scan -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -target arm64-apple-macos13.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.d --serialize-diagnostics /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.dia -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-dummy.m -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.o
+
+ScanDependencies /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/Pods_YMPlayer_vers.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    
+    Using response file: /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    builtin-ScanDependencies -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.o.scan -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -target arm64-apple-macos13.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.d --serialize-diagnostics /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.dia -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/Pods_YMPlayer_vers.c -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.o
+
+CompileC /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/Pods_YMPlayer_vers.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    
+    Using response file: /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -target arm64-apple-macos13.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.d --serialize-diagnostics /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.dia -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/DerivedSources/Pods_YMPlayer_vers.c -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_vers.o
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-4LOIOR5AW8H7OVMJLVH8ZNBJ8.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-4LOIOR5AW8H7OVMJLVH8ZNBJ8.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-CTOEFYCKNKRTQS7QWFJRG3HTA.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrcheck-CTOEFYCKNKRTQS7QWFJRG3HTA.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-AUM94SQDVYJ5Q7KQGE6JN02GP.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_AvailabilityInternal-AUM94SQDVYJ5Q7KQGE6JN02GP.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-C6QZ0054KBZU44B56WNCN90PF.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_float-C6QZ0054KBZU44B56WNCN90PF.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-8VFGNFHRXDQ9W1XH1YVA2Q2SI.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdarg-8VFGNFHRXDQ9W1XH1YVA2Q2SI.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-1OK92G4SHLTBTAHA4ATDDKJZK.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stddef-1OK92G4SHLTBTAHA4ATDDKJZK.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-B5S7HQG9O2WASVTKETZL2WQMJ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-B5S7HQG9O2WASVTKETZL2WQMJ.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-9OVKF4DZ07VTUXBMI39GKVLC0.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ptrauth-9OVKF4DZ07VTUXBMI39GKVLC0.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-7BBJ1SI84R3VY4LGQ0F5C1184.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation2-7BBJ1SI84R3VY4LGQ0F5C1184.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-1PRRSZGEA9OK7AHHVRX0KYLF4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_limits-1PRRSZGEA9OK7AHHVRX0KYLF4.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-E5JMJJSA6HCDP93MVFJWSKCD6.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-E5JMJJSA6HCDP93MVFJWSKCD6.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-JWGSZH3WDWCMSV0S0G04CRKW.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation3-JWGSZH3WDWCMSV0S0G04CRKW.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/libDER-A5GJDCHDGXL1FQ981ICX69898.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/libDER-A5GJDCHDGXL1FQ981ICX69898.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-BIJF36FMTPFSPAAJMTTXVQUNH.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_inttypes-BIJF36FMTPFSPAAJMTTXVQUNH.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-B86REGAIA4E3M8QWZH1NO888W.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Darwin-B86REGAIA4E3M8QWZH1NO888W.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/MachO-6439P3F5IALHHNLWWLIBMDSVD.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/MachO-6439P3F5IALHHNLWWLIBMDSVD.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/launch-H26WX8AO5O7Q6XX5PLSYB90J.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/launch-H26WX8AO5O7Q6XX5PLSYB90J.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/libkern-39YTAX4X8DSYAXPJ3ARO7PTA4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/libkern-39YTAX4X8DSYAXPJ3ARO7PTA4.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-ALOP7UZ63T827J8HVDX75LD7B.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/ObjectiveC-ALOP7UZ63T827J8HVDX75LD7B.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-9TH7UI1HNU5WCL1W1RK64X1Y4.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_object-9TH7UI1HNU5WCL1W1RK64X1Y4.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-CAZW1VO4CB1IXL6WID6ITDOF2.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/os_workgroup-CAZW1VO4CB1IXL6WID6ITDOF2.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-IYVQW33DDE192CE66A706ZOG.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Dispatch-IYVQW33DDE192CE66A706ZOG.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-B1EK3254NWHMOYZXXDHFZ22DU.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/XPC-B1EK3254NWHMOYZXXDHFZ22DU.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-ETKSS0VAWFN415OQ1X0H437SS.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreFoundation-ETKSS0VAWFN415OQ1X0H437SS.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOKit-2VZDXE03YY9GGVFGECAWXJZAQ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/IOKit-2VZDXE03YY9GGVFGECAWXJZAQ.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-8Z73ZA9KABHDSAPMWEY9TREPV.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CFNetwork-8Z73ZA9KABHDSAPMWEY9TREPV.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-7DLBKPS2BSUTENYO6QDAW6U6W.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Security-7DLBKPS2BSUTENYO6QDAW6U6W.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-5IUZ2KQDAPHVA43EGYL1OSQEJ.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-5IUZ2KQDAPHVA43EGYL1OSQEJ.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/DiskArbitration-2FCUXP8QH569VL32YHWB5AI95.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/DiskArbitration-2FCUXP8QH569VL32YHWB5AI95.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreServices-7Z821C52A0TUZAH4MUYCIX1AT.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreServices-7Z821C52A0TUZAH4MUYCIX1AT.scan
+
+PrecompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-501XIEL9OVHYWRRSKNTF683PD.scan
+    cd /
+    builtin-precompileModule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-501XIEL9OVHYWRRSKNTF683PD.scan
+
+CompileC /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-dummy.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    
+    Using response file: /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+    
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -target arm64-apple-macos13.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.d --serialize-diagnostics /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.dia -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/Target\ Support\ Files/Pods-YMPlayer/Pods-YMPlayer-dummy.m -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods-YMPlayer-dummy.o
+
+Libtool /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Pods_YMPlayer normal (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool -static -arch_only arm64 -D -syslibroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -L/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -filelist /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer.LinkFileList -dependency_info /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/Pods.build/Release/Pods-YMPlayer.build/Objects-normal/arm64/Pods_YMPlayer_libtool_dependency_info.dat -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A/Pods_YMPlayer
+
+CodeSign /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework/Versions/A
+note: Signing static framework with --generate-pre-encrypt-hashes (in target 'Pods-YMPlayer' from project 'Pods')
+
+RegisterExecutionPolicyException /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    builtin-RegisterExecutionPolicyException /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework
+
+Touch /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework (in target 'Pods-YMPlayer' from project 'Pods')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods
+    /usr/bin/touch -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework
+
+PhaseScriptExecution [CP]\ Check\ Pods\ Manifest.lock /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-E99F81AB38C18A5561163555.sh (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/sh -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-E99F81AB38C18A5561163555.sh
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/unthinned (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/thinned (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/Assets.xcassets (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/Assets.xcassets --compile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 13.0 --platform macosx --bundle-identifier com.ymplayer.mac --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources/whats_new.txt /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/whats_new.txt (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/whats_new.txt /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources
+
+CpResource /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources/channel_logos.txt /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/channel_logos.txt (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/channel_logos.txt /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources
+
+CompileAssetCatalogVariant thinned /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/Assets.xcassets (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/Assets.xcassets --compile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 13.0 --platform macosx
+/* com.apple.actool.compilation-results */
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/thinned/AppIcon.icns
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver YMPlayer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YM_Player -O -whole-module-optimization @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-generated-files.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-own-target-headers.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer-3746fb312154b3a4044a81af58f8e2bb-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-project-headers.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/include -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources -Xcc -DCOCOAPODS\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-Swift.h -working-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation YMPlayer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YM_Player -O -whole-module-optimization @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-generated-files.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-own-target-headers.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer-3746fb312154b3a4044a81af58f8e2bb-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-project-headers.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/include -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources -Xcc -DCOCOAPODS\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-Swift.h -working-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_SwiftConcurrencyShims-9JM8LB5G1C9UN95U1O43UVEX0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdbool-ECJ9FIT14VWLD5D1QDXMUCVWJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_AvailabilityInternal-6SVE66TU6GD8LT2DENN03PS9U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ptrcheck-4YZYGTRMIBJMIAZ8KCK3JBB9U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdarg-9OFE0ILAFU1SLSQ1THMO5UT8J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_float-6GU84A2SQIQ1W5TEQ1WR7XBPV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_DarwinFoundation1-5B3I6T5AZIRK4D6R16PV4KD2W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ptrauth-AJ3M0TWBCY2X0B62SFB6DSNWI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stddef-3YSMSD9SBDF7OFM9VPGPPHMKT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/SwiftShims-890FPZ87QQ4QVZIWROOA32AEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_limits-2LMYARNMKWYLCKWVX35JVBKCL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_DarwinFoundation2-9W9PUWONZPG4GUM65THJEMV0K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/DeveloperToolsSupport-BVF2EB9GKLIROVY76G2XJD1QU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdint-CH436K7MDMW84V3MUDZ42LO10.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_tgmath-9LKOGR9VED8Q2FEZ54YMJIN4H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/sys_types-17RJ2OIDTNH76CLV1AFMKGXMT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_intrinsics-BFJSE52J9WNJE5P76GCSHLQAD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdatomic-12Z5PDIH41D0JGYJXXQXEUNY6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/libDER-6N6QNELV1XHAAW0QQPXMDNTE4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_DarwinFoundation3-5ETF2WMSV2IYM6XYWDVDWE3GD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/OpenGL-2XYZRFH0WPLZHP7ZA5RKHHMSN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CommonCrypto-7OXBK2VMLBVO7MU07K8XGJKWT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_inttypes-JNFN58Y9B2WNBEET6HV5IHQ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/simd-8F3OYFZUVUL24POOR1L0JY1B2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Darwin-6KNS6MWHFGPPWT1EKY0JWI0I7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/launch-D1Z4RC2BX0O0P1JDWJFUQS9VC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/MachO-9DBZSTOEVOPE2O727DKVHVNP5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/libkern-AZ62NIIMPLX9QFEWGKF4H65YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Spatial-4RC994USFWHCWAO4MYLWTFR1R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CUPS-8W8109C2FA5TFYSF0MUK9EP5E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ObjectiveC-7P1WCKEOFZHOWIL32AX71XVK4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/os_object-BESTJ1N96VSH71348K27DTX6F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/os_workgroup-3OV7M62F1IUMX5YEHPCYJY0D6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Dispatch-1MX5XOP2108WCQ7BBUPHHM51A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/dnssd-1100PI3METDHLTCRQ3J0YQ4WR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreFoundation-13BTMEY1EENJM28O9Q4DVL1SW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/XPC-AIX8HBCJIG7YAHYIOPRG4Y9F7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/os-3RTU0V0ZNSF170JQYGH8IBKWT.pcm
+
+LinkAssetCatalog /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Resources/Assets.xcassets (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-linkAssetCatalog --thinned /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources --plist-output /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM Player.app/Contents/Resources/AppIcon.icns (in target 'YMPlayer' from project 'YMPlayer')
+note: Emplaced /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM Player.app/Contents/Resources/Assets.car (in target 'YMPlayer' from project 'YMPlayer')
+
+ProcessInfoPlistFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Info.plist /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Generated/Info.plist (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-infoPlistUtility /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Generated/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/assetcatalog_generated_info.plist -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Security-COV6V4XIY7AYOWALM6CBHMKSE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreAudioTypes-9G9790ZHXKFX7L1Q09N9B76CP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CFNetwork-7SIZYLGR0GTLP0HB6IT9VDM18.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ColorSync-BT2XQYPIEXFQMOLU1M9Y49XJC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/IOKit-EM0LFKRHC2UXTGV6REE75I8S4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/DiskArbitration-9VLIQPQHCTFOPPR9U4NPRWQ9Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreGraphics-A24JZM1H80P85009UGXEMK7U0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreServices-7AWV1GP9TXSCQF569EJWP8KKF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ImageIO-EMHSA7ZFQBS8JU6BDUL0SFJ02.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreText-AO3Z2OY8U759C0R9ZWNU50SYT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Foundation-2F6FCX7P96A2I5YD7ZZ1YTFRC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/JavaScriptCore-AH2RIHA1DT7YE0VUPL873858B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/LocalAuthentication-9NUAJQEAOP1IMSY7IGMWK3AIF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreMIDI-63Y85RVA7ZH6YQFSK0B00FVHE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreTransferable-4IYPYFIRI6TY17KVKGW7VP4FM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/OSLog-DI5NCAK2IUI08W79FOZEJSK9W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Symbols-BZKZ2SYLHGVA6OLM5GZE54C3V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/DataDetection-BZ5PTPWHGUAQ89VYY8ET4J7PY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/UniformTypeIdentifiers-C6Z3KMZYDF8V0QQZVLLKCC8CC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Network-EIGBPZPSXA07355LFOF05BXZS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreAudio-1XVYMGL3P4F82GXW1NHTMGL8Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreData-4QO8DT60D9TL5Q4UHYM9K1YUP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/IOSurface-86YTDKOJACOP8A4X9MLU2KQRG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ApplicationServices-19NVI6H8QWRXSWE98ZI3RCY6W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Accessibility-4T5KYUMPMP98DZTLYGLKAO8PQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Metal-APLKOMLM8GJSXGUPZJKKDO8O0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/MediaAccessibility-3VW8I2N8CEGD4RC87TDLZXYZ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Carbon-30AA1WR2KLBKQTI646R9IM3W5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreVideo-AQX1DS4UHXGLBBU2OIVDLV8O1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/QuartzCore-7HQNQH6ZR9S1YNGLCMDXQI4K7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreMedia-BDFFIXGWFYTUQA3YDBKDJACPN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreImage-2TMU5NLYHOZ1FLLHE5VS0GUFT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AudioToolbox-8JNAJ2R666HZ6G3HAYTKNXGXE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/SwiftUICore-1U1C669FRHA97FVG48BVQHTM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AppKit-BWGFRFX9QS65OYI4GSBGWBEV4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AVFAudio-4Q1AM00EAQQE3G44GVRMOSPVA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/MediaToolbox-8OO6QG3GF3L7RVHNALPLEKIOR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AVFoundation-Y5FB1Z1TZK2F5P0Q8O39132U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Cocoa-33G0VCY6L2622WGP7KA9VJLHE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/WebKit-41BREZYNKHJBE40Z6D8CFBGDJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/SwiftUI-6L3N7RKFMZ7TO0UYSPIA8M09P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/VLCKit-5XVJYIAMALJ23KJRZHEYPWLW6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AVKit-BG1DP5HW3E5FNJVDJVMRE74J4.pcm
+
+SwiftCompile normal arm64 Compiling\ App.swift,\ AppStore.swift,\ Backup.swift,\ CastController.swift,\ Chromecast.swift,\ Components.swift,\ Converter.swift,\ DetailViews.swift,\ Discover.swift,\ Downloads.swift,\ Filters.swift,\ Glass.swift,\ HomeView.swift,\ Images.swift,\ LaunchIntro.swift,\ LiveView.swift,\ LocalServer.swift,\ Match.swift,\ Models.swift,\ NewEpisodes.swift,\ Player.swift,\ PlayerScreen.swift,\ SearchView.swift,\ SettingsView.swift,\ Sync.swift,\ SyncCore.swift,\ TitleLogo.swift,\ Top10.swift,\ Tour.swift,\ Trailer.swift,\ Updater.swift,\ VODView.swift,\ XtreamAPI.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/App.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/AppStore.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Backup.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Cast/CastController.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Cast/Chromecast.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Components.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Cast/Converter.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/DetailViews.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Discover.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Downloads.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Filters.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Glass.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/HomeView.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/LaunchIntro.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/LiveView.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Cast/LocalServer.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Match.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Models.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/NewEpisodes.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Player.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/PlayerScreen.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/SearchView.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/SettingsView.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Sync.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/SyncCore.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/TitleLogo.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Top10.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Tour.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Trailer.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Updater.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/VODView.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/XtreamAPI.swift /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/MediaAccessibility.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/AppKit.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/AVKit.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_WebKit_SwiftUI.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/LocalAuthentication.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_AVKit_SwiftUI.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/WebKit.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/CryptoKit.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/IOKit.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-macos.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-macos.swiftmodule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_DarwinFoundation2-9W9PUWONZPG4GUM65THJEMV0K.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/SwiftUI-6L3N7RKFMZ7TO0UYSPIA8M09P.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/dnssd-1100PI3METDHLTCRQ3J0YQ4WR.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/DataDetection-BZ5PTPWHGUAQ89VYY8ET4J7PY.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CUPS-8W8109C2FA5TFYSF0MUK9EP5E.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreMedia-BDFFIXGWFYTUQA3YDBKDJACPN.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CommonCrypto-7OXBK2VMLBVO7MU07K8XGJKWT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_SwiftConcurrencyShims-9JM8LB5G1C9UN95U1O43UVEX0.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/os-3RTU0V0ZNSF170JQYGH8IBKWT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Symbols-BZKZ2SYLHGVA6OLM5GZE54C3V.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/IOSurface-86YTDKOJACOP8A4X9MLU2KQRG.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreMIDI-63Y85RVA7ZH6YQFSK0B00FVHE.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_DarwinFoundation1-5B3I6T5AZIRK4D6R16PV4KD2W.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stddef-3YSMSD9SBDF7OFM9VPGPPHMKT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/WebKit-41BREZYNKHJBE40Z6D8CFBGDJ.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CFNetwork-7SIZYLGR0GTLP0HB6IT9VDM18.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AppKit-BWGFRFX9QS65OYI4GSBGWBEV4.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_tgmath-9LKOGR9VED8Q2FEZ54YMJIN4H.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ptrcheck-4YZYGTRMIBJMIAZ8KCK3JBB9U.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreData-4QO8DT60D9TL5Q4UHYM9K1YUP.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Darwin-6KNS6MWHFGPPWT1EKY0JWI0I7.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/os_object-BESTJ1N96VSH71348K27DTX6F.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/LocalAuthentication-9NUAJQEAOP1IMSY7IGMWK3AIF.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Accessibility-4T5KYUMPMP98DZTLYGLKAO8PQ.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ObjectiveC-7P1WCKEOFZHOWIL32AX71XVK4.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AVFAudio-4Q1AM00EAQQE3G44GVRMOSPVA.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreTransferable-4IYPYFIRI6TY17KVKGW7VP4FM.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/DeveloperToolsSupport-BVF2EB9GKLIROVY76G2XJD1QU.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/UniformTypeIdentifiers-C6Z3KMZYDF8V0QQZVLLKCC8CC.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AVKit-BG1DP5HW3E5FNJVDJVMRE74J4.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/MediaAccessibility-3VW8I2N8CEGD4RC87TDLZXYZ6.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreText-AO3Z2OY8U759C0R9ZWNU50SYT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/DiskArbitration-9VLIQPQHCTFOPPR9U4NPRWQ9Z.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_limits-2LMYARNMKWYLCKWVX35JVBKCL.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/simd-8F3OYFZUVUL24POOR1L0JY1B2.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/libkern-AZ62NIIMPLX9QFEWGKF4H65YT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdarg-9OFE0ILAFU1SLSQ1THMO5UT8J.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdbool-ECJ9FIT14VWLD5D1QDXMUCVWJ.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/IOKit-EM0LFKRHC2UXTGV6REE75I8S4.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreFoundation-13BTMEY1EENJM28O9Q4DVL1SW.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/MachO-9DBZSTOEVOPE2O727DKVHVNP5.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/QuartzCore-7HQNQH6ZR9S1YNGLCMDXQI4K7.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ColorSync-BT2XQYPIEXFQMOLU1M9Y49XJC.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AudioToolbox-8JNAJ2R666HZ6G3HAYTKNXGXE.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Cocoa-33G0VCY6L2622WGP7KA9VJLHE.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreVideo-AQX1DS4UHXGLBBU2OIVDLV8O1.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_DarwinFoundation3-5ETF2WMSV2IYM6XYWDVDWE3GD.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreGraphics-A24JZM1H80P85009UGXEMK7U0.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Foundation-2F6FCX7P96A2I5YD7ZZ1YTFRC.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/OSLog-DI5NCAK2IUI08W79FOZEJSK9W.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/JavaScriptCore-AH2RIHA1DT7YE0VUPL873858B.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_inttypes-JNFN58Y9B2WNBEET6HV5IHQ6.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_AvailabilityInternal-6SVE66TU6GD8LT2DENN03PS9U.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreServices-7AWV1GP9TXSCQF569EJWP8KKF.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Security-COV6V4XIY7AYOWALM6CBHMKSE.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Metal-APLKOMLM8GJSXGUPZJKKDO8O0.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Carbon-30AA1WR2KLBKQTI646R9IM3W5.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ApplicationServices-19NVI6H8QWRXSWE98ZI3RCY6W.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Dispatch-1MX5XOP2108WCQ7BBUPHHM51A.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/SwiftUICore-1U1C669FRHA97FVG48BVQHTM.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreAudio-1XVYMGL3P4F82GXW1NHTMGL8Z.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Spatial-4RC994USFWHCWAO4MYLWTFR1R.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreImage-2TMU5NLYHOZ1FLLHE5VS0GUFT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/VLCKit-5XVJYIAMALJ23KJRZHEYPWLW6.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/libDER-6N6QNELV1XHAAW0QQPXMDNTE4.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/MediaToolbox-8OO6QG3GF3L7RVHNALPLEKIOR.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ptrauth-AJ3M0TWBCY2X0B62SFB6DSNWI.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/os_workgroup-3OV7M62F1IUMX5YEHPCYJY0D6.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/OpenGL-2XYZRFH0WPLZHP7ZA5RKHHMSN.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/AVFoundation-Y5FB1Z1TZK2F5P0Q8O39132U.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdint-CH436K7MDMW84V3MUDZ42LO10.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/XPC-AIX8HBCJIG7YAHYIOPRG4Y9F7.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Network-EIGBPZPSXA07355LFOF05BXZS.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_float-6GU84A2SQIQ1W5TEQ1WR7XBPV.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/SwiftShims-890FPZ87QQ4QVZIWROOA32AEQ.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/ImageIO-EMHSA7ZFQBS8JU6BDUL0SFJ02.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_stdatomic-12Z5PDIH41D0JGYJXXQXEUNY6.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/launch-D1Z4RC2BX0O0P1JDWJFUQS9VC.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/_Builtin_intrinsics-BFJSE52J9WNJE5P76GCSHLQAD.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/CoreAudioTypes-9G9790ZHXKFX7L1Q09N9B76CP.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/sys_types-17RJ2OIDTNH76CLV1AFMKGXMT.pcm /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-dependencies-1.json (in target 'YMPlayer' from project 'YMPlayer')
+
+CompileSwift normal arm64 (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Downloads.swift:292:24: warning: reference to captured var 'ok' in concurrently-executing code; this is an error in the Swift 6 language mode
+                    if ok {
+                       ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:28:17: warning: conformance of 'NSImage' to 'Sendable' is only available in macOS 14.0 or newer
+    private var tasks: [URL: Task<NSImage?, Never>] = [:]
+                ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:25:7: note: add '@available' attribute to enclosing actor
+actor ImageLoader {
+      ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:35:48: warning: conformance of 'NSImage' to 'Sendable' is only available in macOS 14.0 or newer
+        if let t = tasks[url] { return await t.value }
+                                               ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:35:48: note: add 'if #available' version check
+        if let t = tasks[url] { return await t.value }
+                                               ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:32:10: note: add '@available' attribute to enclosing instance method
+    func image(_ url: URL, maxPixel: Int) async -> NSImage? {
+         ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:25:7: note: add '@available' attribute to enclosing actor
+actor ImageLoader {
+      ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:39:17: warning: conformance of 'NSImage' to 'Sendable' is only available in macOS 14.0 or newer
+        let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
+                ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:39:17: note: add 'if #available' version check
+        let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
+                ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:32:10: note: add '@available' attribute to enclosing instance method
+    func image(_ url: URL, maxPixel: Int) async -> NSImage? {
+         ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:25:7: note: add '@available' attribute to enclosing actor
+actor ImageLoader {
+      ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:39:37: warning: conformance of 'NSImage' to 'Sendable' is only available in macOS 14.0 or newer
+        let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
+                                    ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:39:37: note: add 'if #available' version check
+        let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
+                                    ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:32:10: note: add '@available' attribute to enclosing instance method
+    func image(_ url: URL, maxPixel: Int) async -> NSImage? {
+         ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:25:7: note: add '@available' attribute to enclosing actor
+actor ImageLoader {
+      ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:39:13: warning: conformance of 'NSImage' to 'Sendable' is only available in macOS 14.0 or newer
+        let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
+            ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:39:13: note: add 'if #available' version check
+        let t = Task<NSImage?, Never> { await ImageLoader.fetch(url, maxPixel: maxPixel) }
+            ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:32:10: note: add '@available' attribute to enclosing instance method
+    func image(_ url: URL, maxPixel: Int) async -> NSImage? {
+         ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:25:7: note: add '@available' attribute to enclosing actor
+actor ImageLoader {
+      ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:41:27: warning: conformance of 'NSImage' to 'Sendable' is only available in macOS 14.0 or newer
+        let img = await t.value
+                          ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:41:27: note: add 'if #available' version check
+        let img = await t.value
+                          ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:32:10: note: add '@available' attribute to enclosing instance method
+    func image(_ url: URL, maxPixel: Int) async -> NSImage? {
+         ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Images.swift:25:7: note: add '@available' attribute to enclosing actor
+actor ImageLoader {
+      ^
+/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Sources/Player.swift:258:27: warning: 'numberOfDisplayedPictures' is deprecated: Use -[VLCMedia statistics] instead
+        let shown = Int(m.numberOfDisplayedPictures)
+                          ^
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift, AppStore.swift, Backup.swift, CastController.swift, Chromecast.swift, Components.swift, Converter.swift, DetailViews.swift, Discover.swift, Downloads.swift, Filters.swift, Glass.swift, HomeView.swift, Images.swift, LaunchIntro.swift, LiveView.swift, LocalServer.swift, Match.swift, Models.swift, NewEpisodes.swift, Player.swift, PlayerScreen.swift, SearchView.swift, SettingsView.swift, Sync.swift, SyncCore.swift, TitleLogo.swift, Top10.swift, Tour.swift, Trailer.swift, Updater.swift, VODView.swift, XtreamAPI.swift, GeneratedAssetSymbols.swift (in target 'YMPlayer' from project 'YMPlayer')
+
+SwiftDriver\ Compilation\ Requirements YMPlayer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name YM_Player -O -whole-module-optimization @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-macos13.0 -g -module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit -F /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit -c -num-threads 3 -Xcc -ivfsstatcache -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YMPlayer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-generated-files.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-own-target-headers.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer-3746fb312154b3a4044a81af58f8e2bb-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player-project-headers.hmap -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/include -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources -Xcc -DCOCOAPODS\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-Swift.h -working-directory /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/YM_Player-Swift.h /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-Swift.h (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-Swift.h -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/DerivedSources/YM_Player-Swift.h
+
+Copy /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/arm64-apple-macos.swiftdoc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftdoc (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftdoc /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/arm64-apple-macos.swiftmodule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftmodule (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftmodule /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/arm64-apple-macos.abi.json /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.abi.json (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.abi.json /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftsourceinfo (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftsourceinfo /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM_Player.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Ld /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS/YM\ Player normal (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos13.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -Os -L/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release -L/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/Pods/VLCKit -F/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit -filelist /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player.swiftmodule @/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM_Player-linker-args.resp -liconv -framework Foundation -framework VLCKit -framework Pods_YMPlayer -Xlinker -no_adhoc_codesign -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS/YM\ Player
+
+PhaseScriptExecution [CP]\ Embed\ Pods\ Frameworks /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-BC5C37EC244482C3E59851ED.sh (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /bin/sh -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Script-BC5C37EC244482C3E59851ED.sh
+mkdir -p /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM Player.app/Contents/Frameworks
+rsync --delete -av --filter P .*.?????? --links --filter "- CVS/" --filter "- .svn/" --filter "- .git/" --filter "- .hg/" --filter "- Headers" --filter "- PrivateHeaders" --filter "- Modules" "/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/XCFrameworkIntermediates/VLCKit/VLCKit.framework" "/Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM Player.app/Contents/Frameworks"
+Transfer starting: 11 files
+VLCKit.framework/
+VLCKit.framework/Resources
+VLCKit.framework/VLCKit
+VLCKit.framework/Versions/
+VLCKit.framework/Versions/Current
+VLCKit.framework/Versions/A/
+VLCKit.framework/Versions/A/VLCKit
+VLCKit.framework/Versions/A/Resources/
+VLCKit.framework/Versions/A/Resources/Info.plist
+VLCKit.framework/Versions/A/_CodeSignature/
+VLCKit.framework/Versions/A/_CodeSignature/CodeResources
+
+sent 82420255 bytes  received 134 bytes  92492861 bytes/sec
+total size is 82409202  speedup is 1.00
+Destination binary is symlinked...
+Stripped /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM Player.app/Contents/Frameworks/VLCKit.framework/Versions/Current/VLCKit of architectures: x86_64
+
+GenerateDSYMFile /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app.dSYM /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS/YM\ Player (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS/YM\ Player -o /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app.dSYM
+
+ExtractAppIntentsMetadata (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bzKg95/Metal.xctoolchain --module-name YM_Player --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk --xcode-version 17F113 --platform-family macOS --deployment-target 13.0 --bundle-identifier com.ymplayer.mac --output /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Resources --target-triple arm64-apple-macos13.0 --binary-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS/YM\ Player --dependency-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player_dependency_info.dat --stringsdata-file /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftFileList --metadata-file-list /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/Objects-normal/arm64/YM\ Player.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-30 21:26:53.576 appintentsmetadataprocessor[3849:15231] Starting appintentsmetadataprocessor export
+2026-12-30 21:26:53.590 appintentsmetadataprocessor[3849:15231] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/MacOS/YM\ Player --scan-folder /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Frameworks --scan-folder /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/PlugIns --scan-folder /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Extensions --scan-folder /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/Pods_YMPlayer.framework --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.bzKg95/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+CodeSign /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Intermediates.noindex/YMPlayer.build/Release/YMPlayer.build/YM\ Player.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app
+
+RegisterExecutionPolicyException /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-RegisterExecutionPolicyException /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app
+
+Validate /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    builtin-validationUtility /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /usr/bin/touch -c /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app
+
+RegisterWithLaunchServices /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app (in target 'YMPlayer' from project 'YMPlayer')
+    cd /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/YMPlayer-Mac/YMPlayer-Mac/build/Build/Products/Release/YM\ Player.app
+
+** BUILD SUCCEEDED **
+
