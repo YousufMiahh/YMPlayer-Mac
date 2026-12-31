@@ -29,7 +29,7 @@ struct PlayerScreen: View {
             if let p = epg.now(it.streamId) { return p.timeRange + "   " + p.title }
             return it.num.map { "Channel \($0)" }
         case .episode:
-            return [it.episodeLabel, it.name == it.seriesName ? nil : it.name].compactMap { $0 }.joined(separator: "  ·  ")
+            return it.name == it.seriesName ? it.episodeLabel : it.labelled
         default:
             return it.rating
         }
@@ -489,7 +489,7 @@ private struct NextCard: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("NEXT UP IN \(max(0, Int(((1 - fill) * 10).rounded(.up))))")
                         .font(.system(size: 11, weight: .semibold).monospacedDigit()).kerning(0.8).foregroundStyle(.white.opacity(0.65))
-                    Text(item.kind == .episode ? (item.episodeLabel.map { $0 + "  ·  " } ?? "") + item.name : item.name)
+                    Text(item.kind == .episode ? item.labelled : item.name)
                         .font(.system(size: 15, weight: .semibold))
                         .lineLimit(1)
                 }

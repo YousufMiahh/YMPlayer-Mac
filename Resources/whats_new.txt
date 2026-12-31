@@ -1,7 +1,2 @@
-- A new look throughout: glass panels and buttons over the colours of the page you're on.
-- New Episode: a red badge on your series when one arrives, on Home, in Series, in Search and on the episode itself. If you were caught up, it goes into Continue Watching ready to play.
-- Search is much quicker: results come up as you type.
-- Settings: its sections are down the left.
-- Player: everything is on one glass panel along the bottom, with the title at the top left, and the next-episode card shows its picture and the countdown.
-- Missing pictures: when your provider's don't load, posters come from TMDB and channel logos from an open logo collection.
-- Home: every film and series says what it's about, even when your provider puts tags in front of the name.
+- Episodes say what they're about, with their own names and pictures, even when your provider doesn't send them.
+- Episodes you start on the Mac show their number on your other devices, and the other way round.

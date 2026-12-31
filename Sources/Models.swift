@@ -70,6 +70,48 @@ struct Item: Identifiable, Hashable, Codable {
         return s.isEmpty ? nil : s
     }
 
+    /// "Episode 5", "E5", "05" when it is number 5 (another number is worth keeping: some count on through the seasons).
+    private static func justNumber(_ n: String, _ num: Int?) -> Bool {
+        guard let r = n.range(of: "^(?:episode|ep|e)?\\s*[.#]?\\s*\\d+$", options: [.regularExpression, .caseInsensitive]) else { return false }
+        guard let num = num else { return n.rangeOfCharacter(from: CharacterSet.decimalDigits.inverted) != nil }
+        return Int(n[r].drop(while: { !$0.isNumber })) == num
+    }
+
+    /// The episode's own title: "Gangs of London - S03E05 - Homecoming" → "Homecoming". When the
+    /// provider's says nothing but the number ("Episode 5", "S03E05"), "Episode 5".
+    static func episodeTitle(_ raw: String, _ num: Int?, series: String) -> String {
+        var n = raw.trimmingCharacters(in: .whitespaces)
+        if let r = n.range(of: "^.*?\\bS\\d{1,3}\\s*[.x-]?\\s*E(?:P)?\\s*\\d{1,4}\\b[\\s\\-–—:._|]*", options: [.regularExpression, .caseInsensitive]) {
+            n = String(n[r.upperBound...]).trimmingCharacters(in: .whitespaces)
+        }
+        if n.isEmpty || n.caseInsensitiveCompare(series.trimmingCharacters(in: .whitespaces)) == .orderedSame || justNumber(n, num) {
+            return num.map { "Episode \($0)" } ?? (n.isEmpty ? "Episode" : n)
+        }
+        return n
+    }
+
+    /// True if all there is to call the episode is its number.
+    var unnamed: Bool { name.isEmpty || Item.justNumber(name, episode) }
+
+    /// "5.  Homecoming", or just "Episode 5".
+    var listed: String { episode == nil || unnamed ? name : "\(episode!).  \(name)" }
+
+    /// "S3 E5  ·  Homecoming", or just "S3 E5".
+    var labelled: String {
+        guard let l = episodeLabel else { return name }
+        return unnamed && episode != nil ? l : l + "  ·  " + name
+    }
+
+    /// Fills in what the provider left out (summary, name, picture) from TMDB. True if anything was.
+    mutating func fill(_ x: Tmdb.Episode?) -> Bool {
+        guard let x = x else { return false }
+        var any = false
+        if let o = x.overview, (plot ?? "").trimmingCharacters(in: .whitespaces).isEmpty { plot = o; any = true }
+        if let n = x.name, unnamed, !Item.justNumber(n, episode) { name = n; any = true }
+        if let s = x.still, icon == nil { icon = s; any = true }
+        return any
+    }
+
     static func url(_ s: String?) -> URL? {
         guard let s = s?.trimmingCharacters(in: .whitespaces), !s.isEmpty else { return nil }
         if let u = URL(string: s) { return u }

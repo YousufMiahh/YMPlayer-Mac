@@ -187,7 +187,7 @@ final class SyncService: ObservableObject {
         var o: J = ["type": it.kind.rawValue, "id": it.streamId, "name": it.name]
         o["icon"] = it.icon
         o["ext"] = it.ext
-        o["num"] = it.num
+        o["num"] = it.num ?? it.episode.map(String.init) // the other apps keep an episode's number here
         o["plot"] = it.plot
         o["cat"] = it.categoryId
         if it.added > 0 { o["added"] = it.added }
@@ -216,7 +216,7 @@ final class SyncService: ObservableObject {
         it.cover = s("picon")
         it.duration = s("dur")
         if let se = o["season"] as? NSNumber, se.intValue >= 0 { it.season = se.intValue }
-        if let ep = o["ep"] as? NSNumber { it.episode = ep.intValue }
+        if let ep = o["ep"] as? NSNumber { it.episode = ep.intValue } else if kind == .episode { it.episode = it.num.flatMap { Int($0) } }
         it.tmdb = s("tmdb")
         return it
     }

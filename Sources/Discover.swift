@@ -88,6 +88,27 @@ enum Tmdb {
         return id
     }
 
+    /// What TMDB knows about one episode.
+    struct Episode { var name: String?; var overview: String?; var still: String? }
+
+    @MainActor private static var seasons: [String: [Int: Episode]] = [:]
+
+    /// A season's episodes by number. Empty if TMDB hasn't got it; nil if it can't be reached.
+    static func season(_ id: String, _ n: Int) async -> [Int: Episode]? {
+        let ck = "\(id)/\(n)"
+        if let hit = await MainActor.run(body: { seasons[ck] }) { return hit }
+        guard let o = try? await get("/tv/\(id)/season/\(n)") else { return nil }
+        func text(_ v: Any?) -> String? { let s = (v as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""; return s.isEmpty ? nil : s }
+        var out: [Int: Episode] = [:]
+        for e in o["episodes"] as? [[String: Any]] ?? [] {
+            guard let k = (e["episode_number"] as? NSNumber)?.intValue else { continue }
+            out[k] = Episode(name: text(e["name"]), overview: text(e["overview"]), still: text(e["still_path"]).map { "https://image.tmdb.org/t/p/w780" + $0 })
+        }
+        let keep = out
+        await MainActor.run { seasons[ck] = keep }
+        return out
+    }
+
     /// The title's logo (the artwork Netflix and Apple TV show instead of the name): English first,
     /// then one without words; remembered per title (in memory and between launches).
     static func logo(_ kind: Kind, id: String) async -> URL? { await art(kind, id: id).logo }
