@@ -182,6 +182,7 @@ final class XtreamAPI {
             it.ext = str(e["container_extension"])
             it.season = Int(str(e["season"]) ?? "")
             it.episode = Int(str(e["episode_num"]) ?? "")
+            it.name = Item.episodeTitle(it.name, it.episode, series: si.name ?? s.name)
             it.icon = str(ei["movie_image"])
             it.plot = str(ei["plot"])
             it.duration = str(ei["duration"])

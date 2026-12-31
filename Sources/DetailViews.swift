@@ -329,7 +329,8 @@ struct SeriesDetail: View {
                             .frame(height: 0)
                             ForEach(eps) { ep in
                                 EpisodeRow(episode: ep, progress: store.data.progress[ep.id], watched: store.isWatched(ep),
-                                           downloaded: store.downloads.entry(ep)?.state == .done, fresh: store.isNewEpisode(ep)) { play(ep) }
+                                           downloaded: store.downloads.entry(ep)?.state == .done, fresh: store.isNewEpisode(ep),
+                                           details: [ep.name, ep.plot, ep.icon]) { play(ep) }
                                     .contextMenu {
                                         Button("Play") { play(ep) }
                                         Button(store.isWatched(ep) ? "Mark as Unwatched" : "Mark as Watched") { store.setWatched(ep, !store.isWatched(ep)) }
@@ -395,7 +396,18 @@ struct SeriesDetail: View {
                 if !Task.isCancelled { store.startPagePreview(t.ep, at: p.position, owner: item.id) }
             }
         }
+        .task(id: "\(season)/\(info != nil)") { await fillSeason(season) }
         .onDisappear { store.stopPagePreview(owner: item.id) }
+    }
+
+    /// Many providers send no episode summaries (or names, or pictures): those come from TMDB.
+    private func fillSeason(_ n: Int) async {
+        guard let i = info, i.seasons[n] != nil,
+              let id = await Tmdb.findId(.tv, name: i.name ?? item.name, known: i.tmdb ?? item.tmdb),
+              let from = await Tmdb.season(id, n), var eps = info?.seasons[n] else { return }
+        var any = false
+        for k in eps.indices { if let e = eps[k].episode, eps[k].fill(from[e]) { any = true } }
+        if any { info?.seasons[n] = eps }
     }
 
     private func seasonLabel(_ s: Int, _ eps: [Item]) -> String {
@@ -449,6 +461,8 @@ struct EpisodeRow: View {
     var watched = false
     var downloaded = false
     var fresh = false
+    /// Two Items count as the same if they're the same episode, so what TMDB added has to be seen to change.
+    var details: [String?] = []
     let action: () -> Void
     @State private var hover = false
 
@@ -468,7 +482,7 @@ struct EpisodeRow: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             VStack(alignment: .leading, spacing: 5) {
-                Text((episode.episode.map { "\($0).  " } ?? "") + episode.name)
+                Text(episode.listed)
                     .font(.system(size: 14, weight: .semibold))
                     .lineLimit(2)
                 if fresh { NewBadge(size: 10) }

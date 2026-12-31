@@ -71,7 +71,7 @@ struct HomeView: View {
                         ForEach(queue) { it in
                             PosterCard(item: it, width: 190,
                                        title: it.displayTitle,
-                                       subtitle: it.episodeLabel.map { $0 + "  ·  " + it.name } ?? it.rating,
+                                       subtitle: it.kind == .episode ? it.labelled : it.rating,
                                        progress: store.data.progress[it.id]?.fraction,
                                        action: { store.play(it) },
                                        extraMenu: { AnyView(Group {

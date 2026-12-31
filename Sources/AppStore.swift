@@ -788,7 +788,7 @@ final class AppStore: ObservableObject {
         guard j >= 0 && j < n else { return }
         let next = s.list[j]
         play(next, list: s.list, from: s.item.kind == .live ? nil : 0)
-        show(next.kind == .live ? (next.num.map { "\($0)  " } ?? "") + next.name : (next.episodeLabel ?? "") + "  " + next.name)
+        show(next.kind == .live ? (next.num.map { "\($0)  " } ?? "") + next.name : next.labelled)
     }
 
     var hasNextEpisode: Bool {
