@@ -327,10 +327,11 @@ struct SeriesDetail: View {
                                 Color.clear.preference(key: EpisodeScrollKey.self, value: -g.frame(in: .named("episodes")).minY)
                             }
                             .frame(height: 0)
-                            ForEach(eps) { ep in
+                            ForEach(eps.map(ShownEpisode.init)) { shown in
+                                let ep = shown.ep
                                 EpisodeRow(episode: ep, progress: store.data.progress[ep.id], watched: store.isWatched(ep),
                                            downloaded: store.downloads.entry(ep)?.state == .done, fresh: store.isNewEpisode(ep),
-                                           details: [ep.name, ep.plot, ep.icon]) { play(ep) }
+                                           details: shown.details) { play(ep) }
                                     .contextMenu {
                                         Button("Play") { play(ep) }
                                         Button(store.isWatched(ep) ? "Mark as Unwatched" : "Mark as Watched") { store.setWatched(ep, !store.isWatched(ep)) }
@@ -455,13 +456,20 @@ extension DownloadLine {
     }
 }
 
+/// Two Items count as the same if they're the same episode, so what TMDB adds has to be seen to change.
+struct ShownEpisode: Identifiable {
+    let ep: Item
+    let details: [String?]
+    init(_ e: Item) { ep = e; details = [e.name, e.plot, e.icon] }
+    var id: String { ep.id }
+}
+
 struct EpisodeRow: View {
     let episode: Item
     let progress: WatchProgress?
     var watched = false
     var downloaded = false
     var fresh = false
-    /// Two Items count as the same if they're the same episode, so what TMDB added has to be seen to change.
     var details: [String?] = []
     let action: () -> Void
     @State private var hover = false

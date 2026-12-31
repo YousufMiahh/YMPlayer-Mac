@@ -10,7 +10,7 @@ defaults write com.apple.dock autohide -bool true; killall Dock; sleep 2
 node seedmac.mjs > seed.sh; bash seed.sh
 s() { n=$1; w=$2; shift 2; env "$@" "$APP" > app.log 2>&1 & p=$!; sleep $w; screencapture -x out/$n.png; echo "$n $(kill -0 $p 2>&1 && echo alive)"; }
 k() { kill $p; sleep 1; }
-s 01-home 20 A=1; k; s 11-gangs 20 YM_DETAIL=series:8007; k; s 12-own 17 YM_DETAIL=series:8002; k
-s 15-player 10 YM_EP=8004; k
+s 11-gangs 22 YM_DETAIL=series:8007; k
+curl -s -o /dev/null -w 'tmdb %{http_code}\n' https://api.themoviedb.org/3/ > out/net.txt
 ls ~/Library/Logs/DiagnosticReports > out/crashes.txt; cp ~/Library/Logs/DiagnosticReports/YM* out/ 2>/dev/null; cp server.log app.log out/
 cd out; for f in *.png; do ffmpeg -v error -y -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 3 "${f%.png}.jpg" && rm "$f"; done; exit 0
