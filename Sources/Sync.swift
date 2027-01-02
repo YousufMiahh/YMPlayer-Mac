@@ -52,7 +52,7 @@ final class SyncService: ObservableObject {
             }
         }
         timer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in
-            Task { @MainActor in if NSApp.isActive { self?.now() } }
+            Task { @MainActor in if NSApp.isActive, self?.holdingOff == false { self?.now() } }
         }
         soon(1.5)
     }
@@ -72,7 +72,7 @@ final class SyncService: ObservableObject {
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
             if Task.isCancelled { return }
             self?.pending = nil
-            self?.now()
+            if self?.holdingOff == false { self?.now() }
         }
     }
 
@@ -103,6 +103,13 @@ final class SyncService: ObservableObject {
 
     // MARK: running
 
+    /// After a failure, automatic syncs wait longer each time (a minute, two… up to ten): a server
+    /// in trouble isn't helped by being asked over and over.
+    private var fails = 0
+    private var holdingOff: Bool {
+        fails > 0 && Date().timeIntervalSince(lastFail ?? .distantPast) < min(600, 30 * pow(2, Double(min(5, fails))))
+    }
+
     func now() {
         pending?.cancel()
         pending = nil
@@ -113,6 +120,7 @@ final class SyncService: ObservableObject {
         Task {
             let ok = await once(s, acc, accId)
             UserDefaults.standard.set(Date(), forKey: ok ? k("ok") : k("fail"))
+            fails = ok ? 0 : fails + 1
             running = false
             syncing = false
             stamp += 1
